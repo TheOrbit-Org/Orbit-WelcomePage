@@ -69,10 +69,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-note">
-        <p className="eyebrow">CREATOR · {CREATOR_META.role.toUpperCase()}</p>
+      <section id="founder" className="about-note">
+        <p className="eyebrow">{CREATOR_META.role.toUpperCase()}</p>
         <p>
-          Built solo by {CREATOR_META.name}. I’d rather ship something clear and genuinely helpful than add features just to make it look bigger.
+          Founded and solo-built by{" "}
+          <a
+            href={CREATOR_META.siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="about-founder-name"
+          >
+            {CREATOR_META.name}
+          </a>
+          . I’d rather ship something clear and genuinely helpful than add
+          features just to make it look bigger.
         </p>
         <div className="about-creator-links">
           <a

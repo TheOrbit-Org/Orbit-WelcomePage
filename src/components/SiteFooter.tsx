@@ -116,7 +116,7 @@ export default function SiteFooter() {
               <span>© {new Date().getFullYear()}</span>
               <span aria-hidden="true">/</span>
               <span>
-                Solo-built by{" "}
+                Founded by{" "}
                 <a
                   href={CREATOR_META.siteUrl}
                   target="_blank"

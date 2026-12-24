@@ -7,7 +7,7 @@ export interface NavItem {
 
 export const CREATOR_META = {
   name: "Parupalli Sai Harshitha",
-  role: "Solo Developer & Creator",
+  role: "Founder & Solo Developer",
   siteUrl: "https://parupallisaiharshitha.in",
   siteLabel: "parupallisaiharshitha.in",
   githubUrl: "https://github.com/core-ctrl",
