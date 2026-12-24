@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, getBlogPost } from "@content/blog";
-import { SITE_META } from "@content/site";
+import { CREATOR_META, SITE_META } from "@content/site";
 import Glyph from "@/components/Glyph";
 
 export function generateStaticParams() {
@@ -29,7 +29,7 @@ export async function generateMetadata({
       description: post.metaDescription,
       url: `https://theorbit.in/blog/${post.slug}`,
       publishedTime: "2026-12-24T00:00:00Z",
-      authors: ["Orbit"],
+      authors: [CREATOR_META.name],
     },
     twitter: {
       card: "summary_large_image",
@@ -60,7 +60,12 @@ export default async function BlogPostPage({
         description: post.metaDescription,
         datePublished: "2026-12-24T00:00:00Z",
         dateModified: "2026-12-24T00:00:00Z",
-        author: { "@type": "Organization", name: "Orbit", url: "https://theorbit.in" },
+        author: {
+          "@type": "Person",
+          name: CREATOR_META.name,
+          url: CREATOR_META.siteUrl,
+          sameAs: [CREATOR_META.githubUrl],
+        },
         publisher: {
           "@type": "Organization",
           name: "Orbit",
@@ -101,6 +106,17 @@ export default async function BlogPostPage({
             <span>{post.category}</span>
             <span>{post.publishedLabel}</span>
             <span>{post.readingTime}</span>
+            <span>
+              By{" "}
+              <a
+                href={CREATOR_META.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-[var(--paper)]"
+              >
+                {CREATOR_META.name}
+              </a>
+            </span>
             {post.license && <span>{post.license}</span>}
           </div>
 

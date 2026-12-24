@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Wordmark from "@/components/Wordmark";
 import Glyph from "@/components/Glyph";
-import { FOOTER_LEGAL, FOOTER_SITEMAP, SITE_META } from "@content/site";
+import { CREATOR_META, FOOTER_LEGAL, FOOTER_SITEMAP, SITE_META } from "@content/site";
 
 export default function SiteFooter() {
   return (
@@ -110,10 +110,32 @@ export default function SiteFooter() {
                 boxes.
               </span>
             </p>
-            <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--fg-40)]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] text-[var(--fg-40)]">
               <span>{SITE_META.domain}</span>
               <span aria-hidden="true">/</span>
               <span>© {new Date().getFullYear()}</span>
+              <span aria-hidden="true">/</span>
+              <span>
+                Solo-built by{" "}
+                <a
+                  href={CREATOR_META.siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--fg-64)] underline underline-offset-4 hover:text-[var(--paper)]"
+                >
+                  {CREATOR_META.siteLabel}
+                </a>{" "}
+                (
+                <a
+                  href={CREATOR_META.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--fg-64)] underline underline-offset-4 hover:text-[var(--paper)]"
+                >
+                  @{CREATOR_META.githubHandle}
+                </a>
+                )
+              </span>
             </div>
           </div>
         </div>

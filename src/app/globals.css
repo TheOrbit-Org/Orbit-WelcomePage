@@ -4681,3 +4681,9 @@ a.ghost-slot:hover {
     gap: .35rem;
   }
 }
+
+
+/* Creator links bar on About page */
+.about-creator-links {max-width:850px;margin:1.75rem auto 0;display:flex;flex-wrap:wrap;gap:1rem 2rem;}
+.about-creator-links a {display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--paper);font:12px var(--font-mono);text-decoration:none;border-bottom:1px solid rgba(243,240,234,.5);padding-bottom:.35rem;transition:border-color .18s ease,color .18s ease;}
+.about-creator-links a:hover {color:var(--signal);border-color:var(--signal);}

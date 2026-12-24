@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SITE_META } from "@content/site";
+import { CREATOR_META, SITE_META } from "@content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://theorbit.in"),
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     "observability",
     "Orbit Cloud",
   ],
-  authors: [{ name: "Orbit", url: "https://theorbit.in" }],
-  creator: "Orbit",
+  authors: [{ name: CREATOR_META.name, url: CREATOR_META.siteUrl }],
+  creator: CREATOR_META.name,
   publisher: "Orbit",
   alternates: {
     canonical: "/",
@@ -81,13 +81,22 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Person",
+        "@id": "https://theorbit.in/#creator",
+        name: CREATOR_META.name,
+        jobTitle: CREATOR_META.role,
+        url: CREATOR_META.siteUrl,
+        sameAs: [CREATOR_META.githubUrl],
+      },
+      {
         "@type": "Organization",
         "@id": "https://theorbit.in/#organization",
         name: SITE_META.brandName,
         url: "https://theorbit.in",
         email: SITE_META.email,
         logo: "https://theorbit.in/icon.svg",
-        sameAs: [SITE_META.githubOrgUrl],
+        founder: { "@id": "https://theorbit.in/#creator" },
+        sameAs: [SITE_META.githubOrgUrl, CREATOR_META.githubUrl],
       },
       {
         "@type": "WebSite",

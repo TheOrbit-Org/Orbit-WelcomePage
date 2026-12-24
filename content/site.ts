@@ -5,6 +5,15 @@ export interface NavItem {
   scrollId?: string;
 }
 
+export const CREATOR_META = {
+  name: "Parupalli Sai Harshitha",
+  role: "Solo Developer & Creator",
+  siteUrl: "https://parupallisaiharshitha.in",
+  siteLabel: "parupallisaiharshitha.in",
+  githubUrl: "https://github.com/core-ctrl",
+  githubHandle: "core-ctrl",
+} as const;
+
 export const SITE_META = {
   brandName: "Orbit",
   domain: "theorbit.in",

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Glyph from "@/components/Glyph";
+import { CREATOR_META, SITE_META } from "@content/site";
 
 export const metadata: Metadata = {
   title: "About Orbit",
   description:
-    "Why Orbit exists: developers building independent, useful software that keeps people in control.",
+    `Why Orbit exists: an independent software ecosystem solo-built by ${CREATOR_META.name} (${CREATOR_META.siteLabel}) to make useful software that keeps people in control.`,
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Orbit",
+    description: `Solo-built independent software by ${CREATOR_META.name} (${CREATOR_META.siteLabel}).`,
+    url: "https://theorbit.in/about",
+  },
 };
 
 const principles = [
@@ -31,16 +37,16 @@ export default function AboutPage() {
     <div className="about-story-page">
       <section className="subpage-hero about-story-hero">
         <div className="subpage-copy">
-          <p className="eyebrow">ABOUT ORBIT · WHY WE BUILD</p>
-          <h1>We’re developers building <em className="font-script">useful things.</em></h1>
+          <p className="eyebrow">ABOUT ORBIT · WHY IT EXISTS</p>
+          <h1>Solo-built software for <em className="font-script">real work.</em></h1>
           <p>
-            We’re regular developers who want to make software that helps people in the middle of real work. That’s the simple reason Orbit exists.
+            Orbit is built independently by a solo developer who wants to make focused software that helps people in the middle of real work — without unnecessary bloat.
           </p>
         </div>
         <div className="about-story-art cyan-plate" aria-label="Useful software, made with care">
           <div className="about-art-index"><span>ORBIT / ABOUT</span><span>01—03</span></div>
           <p className="about-art-statement">BUILD<br/><em>WHAT</em><br/>HELPS.</p>
-          <div className="about-art-footer"><i/><span>INDEPENDENT PRODUCTS · SHARED INTENT</span></div>
+          <div className="about-art-footer"><i/><span>INDEPENDENT PRODUCTS · SOLO DEVELOPED</span></div>
         </div>
       </section>
 
@@ -49,7 +55,7 @@ export default function AboutPage() {
           <p className="eyebrow">THE REASON BEHIND THE WORK</p>
           <h2>Useful software should make the work easier.</h2>
           <p>
-            We build focused products for different needs. Each one stands on its own; they share the way we want software to treat the people using it.
+            Each Orbit product is built for a distinct job. Every one stands on its own; they share one way of treating the people using them.
           </p>
         </div>
         <div className="about-principles">
@@ -64,9 +70,32 @@ export default function AboutPage() {
       </section>
 
       <section className="about-note">
-        <p className="eyebrow">A NOTE FROM THE PEOPLE BUILDING ORBIT</p>
-        <p>We’re learning as we build. We’d rather make something clear and genuinely helpful than add features just to make it look bigger.</p>
-        <a href="mailto:admin@theorbit.in">Say hello <Glyph name="arrow-up-right" className="h-4 w-4" /></a>
+        <p className="eyebrow">CREATOR · {CREATOR_META.role.toUpperCase()}</p>
+        <p>
+          Built solo by {CREATOR_META.name}. I’d rather ship something clear and genuinely helpful than add features just to make it look bigger.
+        </p>
+        <div className="about-creator-links">
+          <a
+            href={CREATOR_META.siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{CREATOR_META.siteLabel}</span>
+            <Glyph name="arrow-up-right" className="h-4 w-4" />
+          </a>
+          <a
+            href={CREATOR_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>github.com/{CREATOR_META.githubHandle}</span>
+            <Glyph name="arrow-up-right" className="h-4 w-4" />
+          </a>
+          <a href={`mailto:${SITE_META.email}`}>
+            <span>Say hello ({SITE_META.email})</span>
+            <Glyph name="arrow-up-right" className="h-4 w-4" />
+          </a>
+        </div>
       </section>
     </div>
   );
