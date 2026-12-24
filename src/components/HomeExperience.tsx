@@ -291,11 +291,42 @@ function ProductDeck() {
   const close = () => { setExpanded(null); history.replaceState(null, "", "#products"); };
   useEffect(() => { const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && expanded) close(); }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, [expanded]);
   const selected = products.find((p) => p.slug === expanded);
+  const PRODUCT_META_LINE: Record<string, string> = {
+    "orbit-finds": "PURE TS HYBRID SEARCH · 98.5% HIT@5 · AGPL-3.0",
+    observability: "NEXT.JS + JAVA CORE · SOCKET.IO · GUARDIAN PROXY",
+    cloud: "CONTROL PLANE · GITHUB / .ZIP · CF TUNNEL",
+  };
   return <>
-    <div className="product-deck">{products.map((product) => <article className={`product-card product-${product.slug}`} key={product.slug} tabIndex={0} aria-label={`${product.name} product card. Open details.`} onClick={(event) => { if ((event.target as HTMLElement).closest("button, a")) return; open(product.slug); }} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(product.slug); } }}>
-      <div className="product-card-copy"><div className="status-line"><span className={product.status === "Live" ? "status-dot live" : "status-dot"}/>{product.status}</div><h3>{product.name}</h3><p>{product.oneLiner}</p><div className="product-card-actions"><button className="text-action" onClick={() => open(product.slug)}>Explore {product.name}<Glyph name="arrow-right" className="h-4 w-4"/></button>{product.url ? <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a> : product.repoUrl ? <a className="text-action" href={product.repoUrl} target="_blank" rel="noopener noreferrer">GitHub<Glyph name="arrow-up-right" className="h-4 w-4"/></a> : null}</div></div>
-      <ProductVisual slug={product.slug}/>
-    </article>)}</div>
+    <div className="product-deck">{products.map((product, index) => {
+      const isTicket = product.slug === "rushes";
+      return <article className={`product-card product-${product.slug} ${isTicket ? "product-ticket" : "product-compact-row"}`} key={product.slug} tabIndex={0} aria-label={`${product.name} product card. Open details.`} onClick={(event) => { if ((event.target as HTMLElement).closest("button, a")) return; open(product.slug); }} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(product.slug); } }}>
+        {isTicket ? (
+          <>
+            <div className="product-card-copy"><div className="status-line"><span className="status-dot live"/>{product.status}</div><h3>{product.name}</h3><p>{product.oneLiner}</p><div className="product-card-actions"><button className="text-action" onClick={() => open(product.slug)}>Explore {product.name}<Glyph name="arrow-right" className="h-4 w-4"/></button>{product.url && <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a>}</div></div>
+            <ProductVisual slug={product.slug}/>
+          </>
+        ) : (
+          <>
+            <div className="compact-row-head">
+              <div className="status-line"><span className="compact-index">0{index + 1}</span><span className={product.status === "Live" ? "status-dot live" : "status-dot"}/>{product.status}</div>
+              <h3>{product.name}</h3>
+            </div>
+            <div className="compact-row-body">
+              <p>{product.oneLiner}</p>
+              {PRODUCT_META_LINE[product.slug] && <span className="compact-meta-line">{PRODUCT_META_LINE[product.slug]}</span>}
+            </div>
+            <div className="product-card-actions compact-row-actions">
+              <button className="text-action" onClick={() => open(product.slug)}>Explore<Glyph name="arrow-right" className="h-4 w-4"/></button>
+              {product.url ? (
+                <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a>
+              ) : product.repoUrl ? (
+                <a className="text-action" href={product.repoUrl} target="_blank" rel="noopener noreferrer">GitHub<Glyph name="arrow-up-right" className="h-4 w-4"/></a>
+              ) : null}
+            </div>
+          </>
+        )}
+      </article>;
+    })}</div>
     <a className="ghost-slot" href="mailto:admin@theorbit.in?subject=New%20idea%20for%20Orbit" aria-label="Share a new idea with Orbit"><span>Next</span><span>Have a new idea for Orbit? Share it at admin@theorbit.in</span><span aria-hidden="true">↗</span></a>
     {selected && <div className="product-overlay" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}><section className="product-dialog" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title"><button className="close-button" onClick={close} aria-label="Close product details">×</button><p className="eyebrow">{selected.status}</p><h2 id="product-dialog-title">{selected.name}</h2><p className="dialog-lead">{selected.description}</p><ProductVisual slug={selected.slug}/>{selected.honestNote && <p className="honest-note">{selected.honestNote}</p>}{selected.howItWorks.length > 0 && <><h3>How it works</h3><ol className="steps">{selected.howItWorks.map((step) => <li key={step.step}><b>{step.label}</b><span>{step.detail}</span></li>)}</ol></>}{selected.capabilities.length > 0 && <ul className="capability-list">{selected.capabilities.map((item) => <li key={item}>{item}</li>)}</ul>}<div className="hero-actions mt-6">{selected.url ? <a className="button-dark" href={selected.url} target="_blank" rel="noopener noreferrer">Open {selected.name} <Glyph name="arrow-up-right" className="h-4 w-4"/></a> : <span className="coming-soon">Coming soon</span>}{selected.repoUrl && <a className="button-dark" href={selected.repoUrl} target="_blank" rel="noopener noreferrer">GitHub Source <Glyph name="arrow-up-right" className="h-4 w-4"/></a>}</div></section></div>}
   </>;
