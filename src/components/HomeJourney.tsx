@@ -7,6 +7,7 @@ import Glyph from "@/components/Glyph";
 
 export default function HomeJourney() {
   const journeyRef = useRef<HTMLElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
@@ -52,6 +53,36 @@ export default function HomeJourney() {
     window.location.hash = `products/${slug}`;
     document.getElementById("products")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
+  const goToWhatIsOrbit = (event?: MouseEvent<HTMLAnchorElement>) => {
+    event?.preventDefault();
+    if (window.location.hash !== "#what-is-orbit") {
+      window.history.replaceState(null, "", "#what-is-orbit");
+    }
+    if (reduced) {
+      boardRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+      return;
+    }
+    const section = journeyRef.current;
+    if (!section) return;
+    const endScrollY =
+      section.offsetTop + Math.max(0, section.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: endScrollY, behavior: "smooth" });
+  };
+  useEffect(() => {
+    if (window.location.hash !== "#what-is-orbit") return;
+    const timer = window.setTimeout(() => {
+      if (reduced) {
+        boardRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+        return;
+      }
+      const section = journeyRef.current;
+      if (!section) return;
+      const endScrollY =
+        section.offsetTop + Math.max(0, section.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: endScrollY, behavior: "smooth" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [reduced]);
   return <section ref={journeyRef} id="what-is-orbit" className={`journey-scroll ${reduced ? "journey-reduced" : ""}`} aria-label="Orbit introduction and roadmap">
     <svg className="hero-filter-definitions" aria-hidden="true" focusable="false">
       <filter id="orbit-white-smoke" x="-18%" y="-24%" width="136%" height="148%" colorInterpolationFilters="sRGB">
@@ -74,11 +105,11 @@ export default function HomeJourney() {
         <Wordmark className="hero-wordmark" />
         <h1>Connect <span className="noise-word">noise</span><br/>to <em className="font-script cause-accent">cause.</em></h1>
         <p className="hero-description">Orbit builds standalone products for film discovery, open-source software search, observability and local cloud deployment. Each stands on its own, with people in control.</p>
-        <div className="hero-actions"><a className="button-light" href="#products">Explore products ↓</a><a className="button-outline" href="#what-is-orbit">What is Orbit?</a></div>
+        <div className="hero-actions"><a className="button-light" href="#products">Explore products ↓</a><a className="button-outline" href="#what-is-orbit" onClick={goToWhatIsOrbit}>What is Orbit?</a></div>
         <a className="live-link" href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Live now: Rushes <span aria-hidden="true">↗</span></a>
       </motion.div>
 
-      <motion.div className="journey-board cyan-plate" style={boardStyle}>
+      <motion.div ref={boardRef} className="journey-board cyan-plate" style={boardStyle}>
         <div className="journey-destination-grid" aria-hidden="true" />
         <motion.div className="journey-emblem" style={{ opacity: reduced ? 0 : emblemOpacity }} aria-hidden="true">
           <svg viewBox="0 0 400 240"><path d="M36 120H140V48H262V192H364"/><rect x="28" y="112" width="16" height="16"/><rect x="132" y="40" width="16" height="16"/><rect x="254" y="184" width="16" height="16"/><rect x="356" y="112" width="16" height="16"/><rect className="signal-node" x="132" y="112" width="16" height="16"/></svg>
