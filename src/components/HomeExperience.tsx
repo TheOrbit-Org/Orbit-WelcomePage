@@ -10,9 +10,10 @@ import worldCountryPolygons from "@/data/world-country-polygons.json";
 
 const products = PRODUCTS;
 
-type GeoPoint = { lat: number; lon: number; land: boolean; india: boolean };
+type GeoVec = { ux: number; uy: number; uz: number; land: boolean; india: boolean };
 type CountryPolygon = { india: boolean; bounds: [number, number, number, number]; rings: number[][][] };
 const COUNTRY_POLYGONS = worldCountryPolygons as CountryPolygon[];
+
 function pointInPolygon(lon: number, lat: number, polygon: number[][]) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
@@ -24,9 +25,15 @@ function pointInPolygon(lon: number, lat: number, polygon: number[][]) {
   return inside;
 }
 
-const GLOBE_DOTS: GeoPoint[] = [];
-for (let lat = -84; lat <= 84; lat += 1.5) {
-  for (let lon = -180; lon < 180; lon += 1.5) {
+const DEG_TO_RAD = Math.PI / 180;
+
+// Precompute 3D unit-sphere coordinates once at module load for fast per-frame projection.
+const GLOBE_DOTS: GeoVec[] = [];
+for (let lat = -84; lat <= 84; lat += 2) {
+  const latRad = lat * DEG_TO_RAD;
+  const cosLat = Math.cos(latRad);
+  const sinLat = Math.sin(latRad);
+  for (let lon = -180; lon < 180; lon += 2) {
     let land = false;
     let india = false;
     for (const country of COUNTRY_POLYGONS) {
@@ -38,12 +45,45 @@ for (let lat = -84; lat <= 84; lat += 1.5) {
       india = country.india;
       break;
     }
+    // Keep all land dots at 2° resolution, and sample ocean dots every 6° to cut draw work by ~6x.
+    if (!land && (Math.abs(lat) % 6 !== 0 || Math.abs(lon) % 6 !== 0)) continue;
+    const lonRad = lon * DEG_TO_RAD;
     GLOBE_DOTS.push({
-      lat,
-      lon,
+      ux: cosLat * Math.sin(lonRad),
+      uy: sinLat,
+      uz: cosLat * Math.cos(lonRad),
       india,
       land,
     });
+  }
+}
+
+type VectorRing = { india: boolean; pts: Array<{ ux: number; uy: number; uz: number }> };
+const OUTLINE_RINGS: VectorRing[] = [];
+for (const country of COUNTRY_POLYGONS) {
+  const [minLon, minLat, maxLon, maxLat] = country.bounds;
+  // Skip tiny micro-islands unless India to keep outline strokes crisp and fast.
+  if (!country.india && maxLon - minLon < 1.8 && maxLat - minLat < 1.8) continue;
+  for (const ring of country.rings) {
+    if (ring.length < 3) continue;
+    const pts: Array<{ ux: number; uy: number; uz: number }> = [];
+    for (let index = 0; index < ring.length; index++) {
+      const start = ring[index];
+      const end = ring[(index + 1) % ring.length];
+      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(end[0] - start[0]), Math.abs(end[1] - start[1])) / 4));
+      for (let step = 0; step < steps; step++) {
+        const t = step / steps;
+        const lonRad = (start[0] + (end[0] - start[0]) * t) * DEG_TO_RAD;
+        const latRad = (start[1] + (end[1] - start[1]) * t) * DEG_TO_RAD;
+        const cosLat = Math.cos(latRad);
+        pts.push({
+          ux: cosLat * Math.sin(lonRad),
+          uy: Math.sin(latRad),
+          uz: cosLat * Math.cos(lonRad),
+        });
+      }
+    }
+    if (pts.length > 2) OUTLINE_RINGS.push({ india: country.india, pts });
   }
 }
 
@@ -51,7 +91,7 @@ function drawDottedGlobe(canvas: HTMLCanvasElement, rotationDegrees: number, til
   const bounds = canvas.getBoundingClientRect();
   const width = bounds.width;
   if (width < 1) return;
-  const ratio = Math.min(window.devicePixelRatio || 1, width < 600 ? 2 : 3);
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
   const pixelSize = Math.round(width * ratio);
   if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
     canvas.width = pixelSize;
@@ -61,54 +101,107 @@ function drawDottedGlobe(canvas: HTMLCanvasElement, rotationDegrees: number, til
   if (!context) return;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, width);
+
   const center = width / 2;
-  const radius = width * 0.442;
-  const gradient = context.createRadialGradient(center - radius * 0.34, center - radius * 0.38, radius * 0.02, center, center, radius);
-  gradient.addColorStop(0, "#414141");
-  gradient.addColorStop(0.58, "#292929");
-  gradient.addColorStop(1, "#111111");
+  const radius = width * 0.46;
+
+  // Sphere base gradient (rendered inside the sphere radius only — zero outer ring halo)
+  const gradient = context.createRadialGradient(
+    center - radius * 0.34,
+    center - radius * 0.38,
+    radius * 0.02,
+    center,
+    center,
+    radius
+  );
+  gradient.addColorStop(0, "#3b3b3b");
+  gradient.addColorStop(0.58, "#222222");
+  gradient.addColorStop(1, "#0d0d0d");
   context.beginPath();
   context.arc(center, center, radius, 0, Math.PI * 2);
   context.fillStyle = gradient;
   context.fill();
+
   context.save();
   context.beginPath();
   context.arc(center, center, radius, 0, Math.PI * 2);
   context.clip();
-  const turn = (rotationDegrees - 32) * Math.PI / 180;
-  const tilt = tiltDegrees * Math.PI / 180;
-  const project = (lon: number, lat: number) => {
-    const latitude = lat * Math.PI / 180;
-    const longitude = lon * Math.PI / 180 + turn;
-    const cosLatitude = Math.cos(latitude);
-    const vertical = Math.sin(latitude) * Math.cos(tilt) - cosLatitude * Math.cos(longitude) * Math.sin(tilt);
-    const depth = Math.sin(latitude) * Math.sin(tilt) + cosLatitude * Math.cos(longitude) * Math.cos(tilt);
-    return { x: center + radius * cosLatitude * Math.sin(longitude), y: center - radius * vertical, depth };
-  };
-  for (const dot of GLOBE_DOTS) {
-    const point = project(dot.lon, dot.lat);
-    if (point.depth <= 0.015) continue;
-    const light = Math.pow(point.depth, 0.52);
-    context.globalAlpha = dot.land ? 0.38 + light * 0.58 : 0.035 + light * 0.12;
-    context.fillStyle = dot.india ? "#F04438" : "#EDEFEA";
-    context.beginPath();
-    context.arc(point.x, point.y, dot.india ? 1.3 + light * 0.32 : dot.land ? 1.05 + light * 0.28 : 0.62, 0, Math.PI * 2);
-    context.fill();
+
+  const turn = (rotationDegrees - 32) * DEG_TO_RAD;
+  const tilt = tiltDegrees * DEG_TO_RAD;
+  const cosTurn = Math.cos(turn);
+  const sinTurn = Math.sin(turn);
+  const cosTilt = Math.cos(tilt);
+  const sinTilt = Math.sin(tilt);
+
+  // Batch dot arcs into 4 opacity/color buckets to eliminate thousands of draw flushes per frame.
+  const oceanDots: number[] = [];
+  const landDimDots: number[] = [];
+  const landBrightDots: number[] = [];
+  const indiaDots: number[] = [];
+
+  for (let i = 0; i < GLOBE_DOTS.length; i++) {
+    const d = GLOBE_DOTS[i];
+    const rx = d.ux * cosTurn + d.uz * sinTurn;
+    const rz = -d.ux * sinTurn + d.uz * cosTurn;
+    const depth = d.uy * sinTilt + rz * cosTilt;
+    if (depth <= 0.02) continue;
+
+    const ry = d.uy * cosTilt - rz * sinTilt;
+    const x = center + radius * rx;
+    const y = center - radius * ry;
+
+    if (d.india) {
+      indiaDots.push(x, y, depth > 0.55 ? 1.6 : 1.35);
+    } else if (d.land) {
+      if (depth > 0.45) {
+        landBrightDots.push(x, y, depth > 0.78 ? 1.35 : 1.2);
+      } else {
+        landDimDots.push(x, y, 1.05);
+      }
+    } else {
+      oceanDots.push(x, y, 0.65);
+    }
   }
-  const strokeGeoPath = (points: number[][], color: string, lineWidth: number, closed = false) => {
+
+  const drawBucket = (coords: number[], color: string) => {
+    if (coords.length === 0) return;
     context.beginPath();
-    let drawing = false;
-    const segmentCount = closed ? points.length : points.length - 1;
-    for (let index = 0; index < segmentCount; index++) {
-      const start = points[index];
-      const end = points[(index + 1) % points.length];
-      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(end[0] - start[0]), Math.abs(end[1] - start[1])) / 3));
-      for (let step = 0; step <= steps; step++) {
-        const t = step / steps;
-        const point = project(start[0] + (end[0] - start[0]) * t, start[1] + (end[1] - start[1]) * t);
-        if (point.depth > 0.035) {
-          if (!drawing) context.moveTo(point.x, point.y);
-          else context.lineTo(point.x, point.y);
+    context.fillStyle = color;
+    for (let i = 0; i < coords.length; i += 3) {
+      const x = coords[i];
+      const y = coords[i + 1];
+      const r = coords[i + 2];
+      context.moveTo(x + r, y);
+      context.arc(x, y, r, 0, Math.PI * 2);
+    }
+    context.fill();
+  };
+
+  drawBucket(oceanDots, "rgba(237, 239, 234, 0.11)");
+  drawBucket(landDimDots, "rgba(237, 239, 234, 0.55)");
+  drawBucket(landBrightDots, "rgba(237, 239, 234, 0.9)");
+  drawBucket(indiaDots, "#F04438");
+
+  // Batch country outlines into just 2 stroke calls (world + India highlight)
+  const strokeRings = (isIndia: boolean, color: string, lineWidth: number) => {
+    context.beginPath();
+    for (let r = 0; r < OUTLINE_RINGS.length; r++) {
+      const ring = OUTLINE_RINGS[r];
+      if (ring.india !== isIndia) continue;
+      let drawing = false;
+      const pts = ring.pts;
+      for (let p = 0; p <= pts.length; p++) {
+        const v = pts[p % pts.length];
+        const rx = v.ux * cosTurn + v.uz * sinTurn;
+        const rz = -v.ux * sinTurn + v.uz * cosTurn;
+        const depth = v.uy * sinTilt + rz * cosTilt;
+        if (depth > 0.035) {
+          const ry = v.uy * cosTilt - rz * sinTilt;
+          const x = center + radius * rx;
+          const y = center - radius * ry;
+          if (!drawing) context.moveTo(x, y);
+          else context.lineTo(x, y);
           drawing = true;
         } else {
           drawing = false;
@@ -121,14 +214,14 @@ function drawDottedGlobe(canvas: HTMLCanvasElement, rotationDegrees: number, til
     context.lineCap = "round";
     context.stroke();
   };
-  context.globalAlpha = 1;
-  COUNTRY_POLYGONS.forEach(({ rings, india }) => {
-    rings.forEach((ring) => strokeGeoPath(ring, india ? "#FF453A" : "rgba(237,239,234,.72)", india ? 1.8 : 0.9, true));
-  });
+
+  strokeRings(false, "rgba(237,239,234,.62)", 0.85);
+  strokeRings(true, "#FF453A", 1.75);
+
   context.restore();
   context.beginPath();
   context.arc(center, center, radius, 0, Math.PI * 2);
-  context.strokeStyle = "rgba(237,239,234,.15)";
+  context.strokeStyle = "rgba(237,239,234,.18)";
   context.lineWidth = 1;
   context.stroke();
 }
@@ -142,24 +235,49 @@ function Intro() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (sessionStorage.getItem("orbit-intro-seen")) return;
-    setVisible(true);
+    const show = window.setTimeout(() => setVisible(true), 0);
     const done = window.setTimeout(() => {
       setVisible(false);
       sessionStorage.setItem("orbit-intro-seen", "1");
     }, 1500);
-    return () => window.clearTimeout(done);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(done);
+    };
   }, []);
   if (!visible) return null;
   return <div className="intro-screen" aria-label="Orbit introduction"><button onClick={() => { setVisible(false); sessionStorage.setItem("orbit-intro-seen", "1"); }}>Skip intro</button><Wordmark className="intro-wordmark" /></div>;
 }
 
 function ProductVisual({ slug }: { slug: string }) {
-  const [approved, setApproved] = useState(false);
+  const [sampleTypo, setSampleTypo] = useState(false);
   const [deployed, setDeployed] = useState(false);
   const [rushesLogoFailed, setRushesLogoFailed] = useState(false);
   if (slug === "rushes") return <div className="rushes-ticket-art" aria-label="Rushes logo on the ticket card">{rushesLogoFailed ? <strong className="rushes-logo-fallback">RUSHES</strong> : <img className="rushes-logo" src="https://rushes.theorbit.in/logo.png" alt="Rushes" onError={() => setRushesLogoFailed(true)} />}<span>THE SHOW IS YOURS</span></div>;
+  if (slug === "orbit-finds") {
+    return (
+      <Plate className="product-plate">
+        <div className="finds-visual">
+          <div className="finds-query-bar">
+            <span className="finds-query-label">INTENT</span>
+            <code>{sampleTypo ? "alteneate for gta 6" : "alternative for google photos"}</code>
+          </div>
+          <div className="finds-pipeline">
+            <span>{sampleTypo ? "NORMALIZED → alternative for gta 6" : "BM25 + 483KB SLM (0.15ms)"}</span>
+            <span>RRF · 98.5% HIT@5 · AGPL-3.0</span>
+          </div>
+          <button
+            type="button"
+            className="sample-button finds-sample-btn"
+            onClick={() => setSampleTypo(!sampleTypo)}
+          >
+            {sampleTypo ? "Reset sample query" : "Test typo recovery sample"}
+          </button>
+        </div>
+      </Plate>
+    );
+  }
   if (slug === "observability") return <Plate className="product-plate"><div className="inspect-stack"><span>APP + SDK</span><b>↓</b><span>ERRORS + HOST METRICS</span><b>↓</b><span>GUARDIAN · ROOT CAUSE</span><b>↓</b><span>REVIEW A FIX</span></div></Plate>;
-  if (slug === "mailroom") return <div className="letter-visual"><div className="letter-top">SAMPLE · INBOX</div><p>We&apos;re seeing an issue after the latest change…</p><div className="letter-rule"/><p className="serif-note">A draft grounded in your docs, with citations for review.</p><button className={`approval-mark ${approved ? "approved" : ""}`} onClick={() => setApproved(!approved)}>{approved ? "APPROVED · SAMPLE" : "Approve sample draft"}</button><small className="sample-disclaimer">Demonstration only · nothing is sent</small></div>;
   return <Plate className="product-plate"><div className="cloud-visual"><div className={`server-rack ${deployed ? "deployed" : ""}`}><i/><i/><i/></div><div className="tunnel-line"><span>GitHub</span><b>→</b><span>your machine</span><b>→</b><span>your domain</span></div><small>{deployed ? "SAMPLE DEPLOYMENT COMPLETE" : "SAMPLE WORKFLOW"}</small><button className="sample-button deploy-button" onClick={() => setDeployed(!deployed)}>{deployed ? "Reset sample" : "Run sample deploy"}</button></div></Plate>;
 }
 
@@ -179,7 +297,7 @@ function ProductDeck() {
       <ProductVisual slug={product.slug}/>
     </article>)}</div>
     <button className="ghost-slot" onClick={(e) => e.currentTarget.blur()} aria-label="Future product slot"><span>Next</span><span>There is room for what comes next.</span><span aria-hidden="true">＋</span></button>
-    {selected && <div className="product-overlay" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}><section className="product-dialog" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title"><button className="close-button" onClick={close} aria-label="Close product details">×</button><p className="eyebrow">{selected.status}</p><h2 id="product-dialog-title">{selected.name}</h2><p className="dialog-lead">{selected.slug === "rushes" ? "A movie social platform. Visit Rushes to see what is available today." : selected.description}</p><ProductVisual slug={selected.slug}/>{selected.honestNote && <p className="honest-note">{selected.honestNote}</p>}{selected.slug !== "rushes" && <><h3>How it works</h3><ol className="steps">{selected.howItWorks.map((step) => <li key={step.step}><b>{step.label}</b><span>{step.detail}</span></li>)}</ol><ul className="capability-list">{selected.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></>}{selected.url ? <a className="button-dark" href={selected.url} target="_blank" rel="noopener noreferrer">Open Rushes <Glyph name="arrow-up-right" className="h-4 w-4"/></a> : <span className="coming-soon">Coming soon</span>}</section></div>}
+    {selected && <div className="product-overlay" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}><section className="product-dialog" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title"><button className="close-button" onClick={close} aria-label="Close product details">×</button><p className="eyebrow">{selected.status}</p><h2 id="product-dialog-title">{selected.name}</h2><p className="dialog-lead">{selected.slug === "rushes" ? "A movie social platform. Visit Rushes to see what is available today." : selected.description}</p><ProductVisual slug={selected.slug}/>{selected.honestNote && <p className="honest-note">{selected.honestNote}</p>}{selected.slug !== "rushes" && <><h3>How it works</h3><ol className="steps">{selected.howItWorks.map((step) => <li key={step.step}><b>{step.label}</b><span>{step.detail}</span></li>)}</ol><ul className="capability-list">{selected.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></>}<div className="hero-actions mt-6">{selected.url ? <a className="button-dark" href={selected.url} target="_blank" rel="noopener noreferrer">Open {selected.name} <Glyph name="arrow-up-right" className="h-4 w-4"/></a> : <span className="coming-soon">Coming soon</span>}{selected.repoUrl && <a className="button-dark" href={selected.repoUrl} target="_blank" rel="noopener noreferrer">GitHub Source <Glyph name="arrow-up-right" className="h-4 w-4"/></a>}</div></section></div>}
   </>;
 }
 

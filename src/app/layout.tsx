@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_META } from "@content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://theorbit.in"),
@@ -10,7 +11,65 @@ export const metadata: Metadata = {
     template: "%s — Orbit",
   },
   description:
-    "Orbit builds standalone products for film discovery, observability, human-gated mail, and local cloud deployment, with people in control.",
+    "Orbit builds standalone software products for film discovery (Rushes), open-source repository search (Orbit Finds), observability, and local cloud deployment — keeping humans in control.",
+  applicationName: "Orbit",
+  keywords: [
+    "Orbit",
+    "theorbit.in",
+    "Orbit Finds",
+    "Rushes",
+    "open-source repository search",
+    "self-hosted software",
+    "developer tools",
+    "observability",
+    "Orbit Cloud",
+  ],
+  authors: [{ name: "Orbit", url: "https://theorbit.in" }],
+  creator: "Orbit",
+  publisher: "Orbit",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://theorbit.in",
+    siteName: "Orbit",
+    title: "Orbit — Software You Run Yourself",
+    description:
+      "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment, with people in control.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Orbit — Software Ecosystem",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Orbit — Software You Run Yourself",
+    description:
+      "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment.",
+    images: ["/opengraph-image"],
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
@@ -18,15 +77,49 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://theorbit.in/#organization",
+        name: SITE_META.brandName,
+        url: "https://theorbit.in",
+        email: SITE_META.email,
+        logo: "https://theorbit.in/icon.svg",
+        sameAs: [SITE_META.githubOrgUrl],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://theorbit.in/#website",
+        url: "https://theorbit.in",
+        name: "Orbit",
+        publisher: { "@id": "https://theorbit.in/#organization" },
+      },
+    ],
+  };
+
   return (
-    <html
-      lang="en"
-      className="scroll-smooth"
-    >
+    <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rosaline@400&display=swap" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=rosaline@400&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
       </head>
       <body className="min-h-screen bg-[var(--ink)] text-[var(--paper)] font-display antialiased">
         <a

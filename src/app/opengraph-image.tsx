@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             color: "rgba(243, 240, 234, 0.64)",
           }}
         >
-          <span>THE ORBIT // SOFTWARE ECOSYSTEM</span>
+          <span>ORBIT // SOFTWARE ECOSYSTEM</span>
           <span>THEORBIT.IN</span>
         </div>
 
@@ -53,9 +53,10 @@ export default function OpenGraphImage() {
           }}
         >
           <span>CONNECT</span>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <span>NOIS</span>
-            <svg width="72" height="72" viewBox="0 0 16 16" fill="none">
+          <span>NOISE</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <span>TO CAUSE.</span>
+            <svg width="68" height="68" viewBox="0 0 16 16" fill="none">
               <path
                 d="M8 1L15 8L8 15L1 8L8 1Z"
                 fill="#FF3B1D"
@@ -64,7 +65,6 @@ export default function OpenGraphImage() {
               <rect x="7" y="10.3" width="2" height="1.8" fill="#0A0A0A" />
             </svg>
           </div>
-          <span>TO CAUSE.</span>
         </div>
 
         <div
@@ -80,7 +80,7 @@ export default function OpenGraphImage() {
         >
           <span>Your tools, your machine, a human in control.</span>
           <span style={{ color: "#FF3B1D" }}>
-            RUSHES / OBSERVABILITY / MAILROOM / CLOUD
+            RUSHES / ORBIT FINDS / OBSERVABILITY / CLOUD
           </span>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function HeroNoise() {
                 Ecosystem
               </p>
               <p className="mt-1 font-mono text-xs text-[var(--paper)]">
-                Rushes (Live) · Observability · Mailroom · Cloud
+                Rushes (Live) · Orbit Finds (Live) · Observability · Cloud
               </p>
             </div>
 

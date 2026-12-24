@@ -1,0 +1,232 @@
+export interface BlogStackRow {
+  layer: string;
+  technology: string;
+}
+
+export interface BlogDocLink {
+  label: string;
+  href: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  category: string;
+  publishedLabel: string;
+  readingTime: string;
+  excerpt: string;
+  liveUrl?: string;
+  repoUrl?: string;
+  license?: string;
+  highlights: { label: string; value: string }[];
+  stack: BlogStackRow[];
+  docs: BlogDocLink[];
+  securityPoints: string[];
+  sections: {
+    id: string;
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+    steps?: { title: string; detail: string }[];
+    callout?: string;
+  }[];
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "introducing-orbit-finds",
+    title:
+      "Introducing Orbit Finds: A Repo Search Engine Built for What You Actually Need",
+    metaDescription:
+      "Meet Orbit Finds — a fast, open-source repository search engine that helps you find verified tools, local AI runtimes, APIs, and alternatives by plain-language intent.",
+    category: "Engineering / Open Source / Launch",
+    publishedLabel: "24 December 2026",
+    readingTime: "5 min read",
+    excerpt:
+      "Why GitHub stars aren't enough — and how we built an ultra-lightweight, 100% pure TypeScript repository search engine designed to be server-friendly with zero Python, PyTorch, or GPU overhead.",
+    liveUrl: "https://orbitfinds.theorbit.in",
+    repoUrl: "https://github.com/TheOrbit-Org/Orbitfinds",
+    license: "GNU AGPL-3.0",
+    highlights: [
+      { label: "Engine", value: "100% Pure TypeScript (Node.js)" },
+      { label: "Micro-Model", value: "orbit-discovery-slm-v1 (~483 KB)" },
+      { label: "Avg Inference", value: "~0.15 ms (Zero GPU / Python)" },
+      { label: "204-Query Eval", value: "98.5% hit@5 · 83.8% hit@1 · 0.906 MRR" },
+    ],
+    stack: [
+      {
+        layer: "Frontend",
+        technology:
+          "Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS, @xyflow/react, Framer Motion",
+      },
+      {
+        layer: "Backend",
+        technology: "Node.js 22, Fastify 5, TypeScript, Zod, jose (RS256 JWKS)",
+      },
+      {
+        layer: "Database",
+        technology: "MongoDB Atlas (official Node.js driver)",
+      },
+      {
+        layer: "Search & ML",
+        technology:
+          "orbit-discovery-slm-v1 (~483 KB JSON weights, ~0.15 ms inference) + field-weighted BM25 + fuzzy edit-distance normalization + Reciprocal Rank Fusion (RRF)",
+      },
+      {
+        layer: "Auth",
+        technology:
+          "External OIDC / OAuth 2.0 Identity Provider (PKCE S256, jose JWKS)",
+      },
+      {
+        layer: "Automation",
+        technology:
+          "GitHub Actions (03:00 UTC daily crawl + GitHub Trending sync)",
+      },
+    ],
+    docs: [
+      {
+        label: "Architecture",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/ARCHITECTURE.md",
+      },
+      {
+        label: "API Documentation",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/API_DOCUMENTATION.md",
+      },
+      {
+        label: "Database Schema",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/DATABASE_SCHEMA.md",
+      },
+      {
+        label: "Search Engine",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/SEARCH_ENGINE.md",
+      },
+      {
+        label: "Discovery Pipeline",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/DISCOVERY_PIPELINE.md",
+      },
+      {
+        label: "Intelligence Engine",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/INTELLIGENCE_ENGINE.md",
+      },
+      {
+        label: "Authentication Integration",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/AUTH_INTEGRATION.md",
+      },
+      {
+        label: "Security",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/SECURITY.md",
+      },
+      {
+        label: "Deployment",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/DEPLOYMENT.md",
+      },
+      {
+        label: "User Guide",
+        href: "https://github.com/TheOrbit-Org/Orbitfinds/blob/main/docs/USER_GUIDE.md",
+      },
+    ],
+    securityPoints: [
+      "Sole Identity Provider: No duplicate password storage or second auth system; all tokens are RS256-verified against the IdP's remote JWKS endpoint with issuer, audience, and clockTolerance checks.",
+      "Strict Authorization: Every user-owned route (saved, collections, diagrams, ideas, submissions) enforces server-side ownership checks (userId === auth.sub); admin routes enforce server-side RBAC.",
+      "Zero Untrusted Execution: Never executes discovered repository code and never renders arbitrary external HTML.",
+      "SSRF & Rate Limiting: External URL fetches enforce SSRF validation; search, suggestions, click feedback, and auth endpoints enforce rate limits.",
+      "HTTP Hardening: poweredByHeader: false, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy, Permissions-Policy, and Strict-Transport-Security.",
+      "Zero Secret/Token Logging: OTPs, verification tokens, reset tokens, and SMTP credentials are never echoed in responses or logged.",
+    ],
+    sections: [
+      {
+        id: "why-orbit-finds",
+        heading: "Why GitHub Stars Aren't Enough",
+        paragraphs: [
+          "Finding great open-source software shouldn't feel like digging through a popularity contest. Most directories sort everything by GitHub stars—meaning established giants dominate the front page while genuinely useful, lightweight, or newly built tools stay invisible.",
+          "That's why we built Orbit Finds (orbitfinds.theorbit.in) — an open-source repository search engine designed around plain-language intent, honest licensing, and daily discovery.",
+        ],
+      },
+      {
+        id: "search-by-intent",
+        heading: "Search Like a Human, Not a Keyword Database",
+        paragraphs: [
+          "People rarely know the exact name of the tool they're looking for. They search for a need:",
+          "Instead of relying on heavy GPU models or paid third-party AI APIs at runtime, we built an ultra-lightweight hybrid search engine 100% in pure TypeScript (Node.js) specifically to be Vercel-friendly and server-friendly with zero Python, PyTorch, ONNX, or GPU runtime overhead:",
+        ],
+        bullets: [
+          '"alternative for google photos"',
+          '"something to store my files self-hosted"',
+          '"free crm to track customers"',
+          '"alteneate for gta 6" (even with typos)',
+        ],
+        steps: [
+          {
+            title: "01. Normalization & Typo Recovery",
+            detail:
+              "Fixes everyday misspellings and slang using fuzzy edit-distance normalization before searching.",
+          },
+          {
+            title: "02. Rule-Based Intent Parsing",
+            detail:
+              "Detects phrases like alternative to, free, open source, self-hosted, and category intent (Gaming, AI, Security, Design, APIs, Databases).",
+          },
+          {
+            title: "03. Field-Weighted BM25 + Custom Micro-Model",
+            detail:
+              "Pairs lexical matching with orbit-discovery-slm-v1, our lightweight TF-IDF micro-model (~483 KB JSON weights, ~0.15 ms average inference).",
+          },
+          {
+            title: "04. Reciprocal Rank Fusion (RRF)",
+            detail:
+              "Merges lexical and intent signals so relevance always beats raw star counts.",
+          },
+        ],
+        callout:
+          "Held-out 204-query evaluation benchmark: hit@1 = 83.8% · hit@5 = 98.5% · MRR = 0.906 — running entirely on serverless Node.js infrastructure.",
+      },
+      {
+        id: "honest-labels",
+        heading: "Open Source Means Honest Labels",
+        paragraphs: [
+          "Not every public GitHub repository is truly open source. Orbit Finds distinguishes OSI-approved open source, open core, source-available, and genuinely free developer services based on what can actually be verified:",
+        ],
+        bullets: [
+          "OSI-approved open-source tools are marked clearly once repository and website checks pass.",
+          "Projects with non-standard licences, missing LICENSE files, newly created repositories, or incomplete metadata are transparently flagged (CAUTION / UNDER_REVIEW — Verify before download) rather than silently approved.",
+          "Orbit Finds never executes discovered repository code and never renders untrusted external HTML.",
+        ],
+      },
+      {
+        id: "daily-discovery",
+        heading: "Growing Automatically Every Day",
+        paragraphs: [
+          "Open source moves fast. An automated GitHub Actions pipeline runs daily ingestion (job:discover) and GitHub Trending sync (job:trending) at 03:00 UTC, runs weighted domain classification, and keeps 475+ tools, APIs, local AI runtimes, gaming utilities, and self-hosted apps searchable in one place.",
+          'On the homepage, "Useful things, found." Daily Picks rotates 4 category-diverse projects daily using a deterministic UTC date seed, framed by a custom SVG Living Cityscape driven by real local time of day and live Open-Meteo weather (day/evening/night lighting, animated rain/snow, umbrella-carrying residents, and forward-driving street traffic).',
+        ],
+      },
+      {
+        id: "workspace-studio",
+        heading: "Built for Users, Not Just Browsing",
+        paragraphs: [
+          "When you sign in via external OIDC / OAuth 2.0 (PKCE S256), Orbit Finds doubles as a lightweight workspace and engineering studio:",
+        ],
+        bullets: [
+          "Save tools and organize them into Collections",
+          "Track Ideas and submit new open-source projects",
+          "Map self-hosted stacks in the lazy-loaded React Flow Architecture Diagram Studio (freehand-to-box drawing, double-click inline rename, and PNG / SVG / JSON export)",
+          "Admin Console with server-side RBAC for reviewing submissions and managing projects, categories, sources, users, analytics, and audit logs",
+          "SEO ready with dynamic paginated sitemap.xml, robots.txt, and JSON-LD structured data",
+        ],
+      },
+      {
+        id: "open-source-agpl",
+        heading: "Open Source Under GNU AGPL-3.0",
+        paragraphs: [
+          "Orbit Finds itself is open source under the GNU Affero General Public License v3.0 (AGPL-3.0). If you modify and run Orbit Finds as a network service, you must make your modified source code available under AGPL-3.0. Note that the Orbit Finds / Orbit Discovery names, logos, and theorbit.in domain remain protected under TRADEMARKS.md.",
+          "Hosted identity and internal infrastructure services are maintained separately; to self-host, configure your own MongoDB instance and OIDC-compatible identity provider using the repository .env.example templates.",
+        ],
+      },
+    ],
+  },
+];
+
+export function getBlogPost(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((post) => post.slug === slug);
+}

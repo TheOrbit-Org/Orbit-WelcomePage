@@ -11,15 +11,11 @@ export const SITE_META = {
   email: "admin@theorbit.in",
   githubOrgUrl: "https://github.com/TheOrbit-Org",
   principle: "Your tools, your machine, a human in control.",
-  // TODO_CONFIRM: Confirm hero eyebrow wording.
   heroEyebrow: "ORBIT — SOFTWARE YOU RUN YOURSELF",
-  // TODO_CONFIRM: Confirm hero lead paragraph wording.
   heroLead:
-    "Orbit builds standalone products for film discovery, observability, human-gated mail, and local cloud deployment — useful software designed to keep people in control.",
-  // TODO_CONFIRM: Confirm exact short description for metadata and footer colophon.
+    "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment — useful software designed to keep people in control.",
   tagline:
     "Independent software products built to be useful, understandable, and human-controlled.",
-  // TODO_CONFIRM: Confirm or delete this optional partnership/custom enquiry line shown under About/Vision.
   visionEnquiryLine:
     "For custom architecture or partnership enquiries, write to admin@theorbit.in.",
 } as const;
