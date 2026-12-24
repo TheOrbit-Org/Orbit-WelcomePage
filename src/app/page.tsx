@@ -29,8 +29,9 @@ export default function HomePage() {
           url: "https://rushes.theorbit.in",
           applicationCategory: "EntertainmentApplication",
           operatingSystem: "Web",
+          license: "https://opensource.org/licenses/MIT",
           description:
-            "A movie social platform for discovering and sharing what to watch.",
+            "Full-stack Next.js movie social platform powered by TMDB metadata, featuring Takes social feeds, real-time Supabase WebSocket chat, Upstash Redis caching, and custom recommendations.",
         },
       },
       {

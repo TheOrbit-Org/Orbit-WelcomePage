@@ -192,7 +192,7 @@ export default async function BlogPostPage({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    orbitfinds.theorbit.in ↗
+                    {post.liveUrl.replace("https://", "")} ↗
                   </a>
                 )}
                 {post.repoUrl && (
@@ -201,7 +201,7 @@ export default async function BlogPostPage({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    TheOrbit-Org/Orbitfinds ↗
+                    {post.repoUrl.replace("https://github.com/", "")} ↗
                   </a>
                 )}
                 <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
@@ -256,9 +256,7 @@ export default async function BlogPostPage({
             >
               <h2>System Architecture &amp; Tech Stack</h2>
               <p>
-                Orbit Finds pairs a Next.js 16 frontend with a Fastify 5 +
-                MongoDB backend, running search and ranking natively in
-                TypeScript without Python or GPU servers.
+                Core architecture layers and technologies powering this platform:
               </p>
 
               <div className="blog-stack-table">
@@ -291,9 +289,8 @@ export default async function BlogPostPage({
             >
               <h2>Documentation &amp; Source</h2>
               <p>
-                Find good software faster — and know what you&apos;re
-                downloading before you run it. Explore the full documentation
-                and self-hosting guides on GitHub:
+                Explore the architecture guides, technical documentation, and
+                source code on GitHub:
               </p>
               <div className="blog-doc-grid">
                 {post.docs.map((doc) => (

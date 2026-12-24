@@ -103,7 +103,7 @@ export default function BlogPage() {
                     rel="noopener noreferrer"
                     className="text-action"
                   >
-                    Open Orbit Finds{" "}
+                    {post.liveUrl.replace("https://", "")}{" "}
                     <Glyph name="arrow-up-right" className="h-4 w-4" />
                   </a>
                 )}

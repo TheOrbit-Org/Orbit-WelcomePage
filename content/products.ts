@@ -22,12 +22,41 @@ export const PRODUCTS: ProductEntry[] = [
     slug: "rushes",
     name: "Rushes",
     status: "Live",
-    oneLiner: "A movie social platform — live on the web.",
-    description: "A movie social platform for discovering and sharing what to watch.",
-    honestNote: "Rushes is a standalone product built and owned by Orbit.",
-    howItWorks: [],
-    capabilities: [],
+    oneLiner:
+      "A full-stack movie social platform for cinematic discovery, Takes, watchlists, and real-time watch parties.",
+    description:
+      "Rushes is a full-stack Next.js movie social platform powered by TMDB metadata, combining film & series discovery, autoplaying HD trailers, social feeds (\"Takes\"), real-time chat, watchlists, and a custom recommendation engine.",
+    honestNote:
+      "Open source under MIT License. Rushes is a discovery tool powered by TMDB metadata — no video content is hosted or streamed.",
+    howItWorks: [
+      {
+        step: "01",
+        label: "Discover & Preview",
+        detail:
+          "Browse trending films & series cached via Upstash Redis and watch HD trailers in a floating modal.",
+      },
+      {
+        step: "02",
+        label: "Share Takes & Chat",
+        detail:
+          "Post reviews (\"Takes\"), follow cinephiles, and sync live chats or watch parties over Supabase WebSockets.",
+      },
+      {
+        step: "03",
+        label: "Tailored & Routed",
+        detail:
+          "Get recommendations from a custom decision engine and jump straight to official OTT streaming platforms.",
+      },
+    ],
+    capabilities: [
+      "Social Feeds (\"Takes\"): post reviews, follow users, like posts, and report abuse",
+      "Real-time peer-to-peer chat, live notifications, and watch party sync via Supabase WebSockets",
+      "Custom recommendation decision engine driven by watch history and onboarding preferences",
+      "Upstash Redis caching in front of a secure Next.js TMDB BFF proxy + global YouTube trailer modal",
+      "JWT & NextAuth authentication with 2-step OTP verification, plus a decoupled moderation console",
+    ],
     url: "https://rushes.theorbit.in",
+    repoUrl: "https://github.com/core-ctrl/Rushes",
   },
   {
     slug: "orbit-finds",

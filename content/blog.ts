@@ -225,6 +225,135 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "inside-rushes",
+    title:
+      "Inside Rushes: Building a Real-Time Movie Social Platform with Next.js",
+    metaDescription:
+      "How Rushes pairs a Next.js Backend-for-Frontend, Upstash Redis caching, MongoDB Takes feeds, Supabase WebSockets, and a custom recommendation engine into one cinephile platform.",
+    category: "Engineering / Social / Architecture",
+    publishedLabel: "24 December 2026",
+    readingTime: "4 min read",
+    excerpt:
+      "Rushes grew beyond simple movie lookups into a full-stack social network for cinephiles — combining resilient TMDB caching, real-time WebSocket watch parties, automated BSON disaster recovery, and a decoupled moderation console.",
+    liveUrl: "https://rushes.theorbit.in",
+    repoUrl: "https://github.com/core-ctrl/Rushes",
+    license: "MIT License",
+    highlights: [
+      { label: "Monolith", value: "Next.js BFF + Node.js APIs" },
+      { label: "Realtime", value: "Supabase WebSockets (Chat & Parties)" },
+      { label: "Caching", value: "Upstash Redis over TMDB API" },
+      { label: "License", value: "Open Source (MIT)" },
+    ],
+    stack: [
+      {
+        layer: "Frontend & BFF",
+        technology:
+          "Next.js (Pages & App Router), React, Redux Toolkit, Framer Motion, Lenis smooth scrolling, Tailwind CSS",
+      },
+      {
+        layer: "Database & Models",
+        technology:
+          "MongoDB + Mongoose schemas (User profiles & watchlists, Takes social posts, Notifications)",
+      },
+      {
+        layer: "Caching & Rate Limit",
+        technology:
+          "Upstash Redis sitting in front of TMDB API calls for sub-millisecond response caching",
+      },
+      {
+        layer: "Real-Time Layer",
+        technology:
+          "Supabase WebSockets handling peer-to-peer chat, live alerts, and Watch Party synchronization",
+      },
+      {
+        layer: "Auth & Moderation",
+        technology:
+          "JWT + NextAuth hybrid auth with HTTP-only cookies, 2-step OTP verification, and decoupled rushes-admin console (Tremor)",
+      },
+      {
+        layer: "Ops & Backups",
+        technology:
+          "Docker standalone mode + Nginx, plus automated node-cron BSON/GZ MongoDB backup & restore scripts",
+      },
+    ],
+    docs: [
+      {
+        label: "PROJECT.md (Ecosystem Blueprint)",
+        href: "https://github.com/core-ctrl/Rushes/blob/main/PROJECT.md",
+      },
+      {
+        label: "BACKUP.md (Backup & Restore)",
+        href: "https://github.com/core-ctrl/Rushes/blob/main/BACKUP.md",
+      },
+      {
+        label: "ADMIN.md (Admin Portal)",
+        href: "https://github.com/core-ctrl/Rushes/blob/main/ADMIN.md",
+      },
+      {
+        label: "MIT License",
+        href: "https://github.com/core-ctrl/Rushes/blob/main/LICENSE",
+      },
+    ],
+    securityPoints: [
+      "Backend-for-Frontend (BFF): Next.js API routes act as a secure proxy, keeping TMDB API keys off the client and formatting payloads server-side.",
+      "Hybrid Auth & OTP: Email/password authentication with HTTP-only cookies, Zod schema validation, bcrypt hashing, and 2-step OTP verification for password updates.",
+      "Decoupled Admin Console: rushes-admin runs as an isolated administration interface with separate JWT-based admin authorization.",
+      "Community Moderation: Built-in reporting workflows for Takes/Posts reviewed from the Admin Panel.",
+      "TMDB Discovery Disclaimer: Rushes uses the TMDB API (not endorsed or certified by TMDB) as a discovery tool only — no video content is hosted or streamed.",
+    ],
+    sections: [
+      {
+        id: "beyond-lookup",
+        heading: "Beyond Simple Movie Lookups",
+        paragraphs: [
+          "Rushes (rushes.theorbit.in) started as a fast way to look up films and watch trailers, and evolved into a full-stack social network for cinephiles. Instead of splitting frontend, proxy APIs, and social feeds across fragmented services upfront, Rushes is structured as a clean Next.js monolith ready for modular extraction.",
+        ],
+        bullets: [
+          "Social Feeds (\"Takes\"): publish reviews and hot takes, follow users, and like posts backed by MongoDB.",
+          "Global Trailers & OTT Routing: autoplaying YouTube trailers in a floating modal plus partner-ready OTT referral routing.",
+          "Smart Recommendations: custom decision engine tailoring suggestions from watch history and onboarding preferences.",
+        ],
+      },
+      {
+        id: "hybrid-architecture",
+        heading: "BFF Caching, Hybrid State & Real-Time Layer",
+        paragraphs: [
+          "To stay responsive even under TMDB rate limits or live watch parties, Rushes separates state and real-time messaging across dedicated layers:",
+        ],
+        steps: [
+          {
+            title: "01. Secure TMDB BFF + Upstash Redis",
+            detail:
+              "Next.js API routes hide TMDB API keys, normalize responses server-side, and cache hot endpoints in Upstash Redis.",
+          },
+          {
+            title: "02. Hybrid Redux + MongoDB State",
+            detail:
+              "Redux Toolkit manages transient UI and guest localStorage state, while MongoDB persists authenticated user profiles, watchlists, and Takes.",
+          },
+          {
+            title: "03. Independent Supabase WebSockets",
+            detail:
+              "Peer-to-peer chat, live notifications, and Watch Party synchronization run over Supabase WebSockets independent of Node.js API routes.",
+          },
+          {
+            title: "04. Automated BSON Disaster Recovery",
+            detail:
+              "Built-in node-cron schedulers, mongodump BSON/GZ backup services, and restore utilities protect database snapshots daily.",
+          },
+        ],
+      },
+      {
+        id: "admin-and-ops",
+        heading: "Decoupled Admin Portal & Open Source (MIT)",
+        paragraphs: [
+          "Community moderation and platform health live in a decoupled Next.js App Router administration console (rushes-admin) built with Tremor data visualizations and isolated JWT admin auth — enabling global user management, report review, and engagement monitoring.",
+          "Rushes is open-source software licensed under the MIT License at github.com/core-ctrl/Rushes. All movie data, images, and metadata belong to their respective rights holders via TMDB.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
