@@ -101,30 +101,78 @@ export const PRODUCTS: ProductEntry[] = [
     slug: "observability",
     name: "Observability",
     status: "In development",
-    oneLiner: "See application errors alongside the signals that explain them.",
-    description: "Understand application errors with host context, then review a possible fix.",
-    honestNote: "In development. Sample interface content is illustrative.",
+    oneLiner:
+      "Web interface unifying application telemetry, host infrastructure, Guardian root-cause assistance, and Orbit SDKs.",
+    description:
+      "Orbit Observability is a Next.js web interface for the Orbit observability project — connecting to the Java core API for account, project, telemetry, and infrastructure routes, proxying Guardian assistance, and streaming realtime events via Socket.IO.",
+    honestNote:
+      "In development — Frontend web interface published first. Some account/billing/quota features are not yet backed by API data, and the browser IDE is paused while workspace and terminal services are unfinished.",
     howItWorks: [
-      { step: "01", label: "Connect", detail: "Add application and host signals." },
-      { step: "02", label: "Inspect", detail: "Review errors alongside related telemetry." },
-      { step: "03", label: "Decide", detail: "Review suggested fixes before taking action." },
+      {
+        step: "01",
+        label: "BFF & Auth",
+        detail:
+          "Proxies API requests through Next.js with HttpOnly session & CSRF cookies, supporting local mode or Orbit Central Auth SSO.",
+      },
+      {
+        step: "02",
+        label: "Stream & Inspect",
+        detail:
+          "Connects to the Java core API, Orbit SDK telemetry clients, Recharts views, and Socket.IO realtime streams.",
+      },
+      {
+        step: "03",
+        label: "Guardian Proxy",
+        detail:
+          "Java core proxies Guardian requests so teams can examine error context alongside infrastructure signals.",
+      },
     ],
-    capabilities: ["Application errors", "Host telemetry", "Human-reviewed suggestions"],
+    capabilities: [
+      "Next.js 15 & React 18 frontend with Zustand state, Recharts metric views, and Socket.IO realtime client",
+      "Same-origin BFF proxy with HttpOnly session & CSRF cookies plus Orbit Central Auth OIDC integration",
+      "Connects to the Java core API for project, telemetry, and infrastructure routes + Orbit SDK clients",
+      "Guardian root-cause assistance proxied via core API (browser IDE currently paused while terminal services finish)",
+    ],
     url: null,
+    repoUrl: "https://github.com/TheOrbit-Org/THE-ORBIT-Observability-",
   },
   {
     slug: "cloud",
     name: "Cloud",
     status: "In development",
-    oneLiner: "Build and deploy web software on infrastructure you control.",
-    description: "A local-first development and deployment workflow designed to run on infrastructure you choose.",
-    honestNote: "In development. Sample deployment is illustrative only.",
+    oneLiner:
+      "Turn any device—from a personal laptop or phone to a dedicated production server—into your own self-hostable PaaS.",
+    description:
+      "Orbit Cloud is a self-hostable Platform-as-a-Service (PaaS) built to scale from personal devices (Windows, macOS, Linux, Android, iOS) to bare-metal servers, VPS, and homelab racks without manual reverse-proxy setup or router port forwarding.",
+    honestNote:
+      "In development (Apache-2.0) — Frontend Control Plane published first; the backend orchestration engine, local runtime daemon, and cross-platform installers are under active development.",
     howItWorks: [
-      { step: "01", label: "Build", detail: "Start with your application and a blank file." },
-      { step: "02", label: "Run", detail: "Develop locally with a clear view of the environment." },
-      { step: "03", label: "Ship", detail: "Deploy to infrastructure you choose to operate." },
+      {
+        step: "01",
+        label: "Deploy Workload",
+        detail:
+          "Deploy containerized workloads from public GitHub repos or browser-packaged local folders / .zip archives (fflate).",
+      },
+      {
+        step: "02",
+        label: "Verify & Stream",
+        detail:
+          "Track container lifecycle (BUILDING → STARTING → RUNNING), health checks, plain-text SSE logs, and encrypted env vars.",
+      },
+      {
+        step: "03",
+        label: "Attach Tunnel",
+        detail:
+          "Expose services on custom domains via Cloudflare Tunnel (DNS → Tunnel → HTTPS probe) while keeping the control plane private.",
+      },
     ],
-    capabilities: ["Local development", "Container workflows", "Choose where to deploy"],
+    capabilities: [
+      "Next.js 16 + React 19 Frontend Control Plane with HttpOnly SameSite=Strict session cookies, CSRF validation, and strict CSP",
+      "Cloudflare & Tunnel Management: write-only API token verification, tunnel creation, and plain-text cloudflared logs",
+      "Workload Deploy & Live Inspection from GitHub or fflate .zip packaging with SSE logs and write-only encrypted env vars",
+      "Custom Domain Attach with end-to-end DNS, tunnel, and HTTPS probe timeline (PENDING → DNS_OK → TUNNEL_CONNECTED → LIVE)",
+    ],
     url: null,
+    repoUrl: "https://github.com/TheOrbit-Org/OrbitCloud",
   },
 ];

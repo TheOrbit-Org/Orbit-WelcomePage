@@ -277,8 +277,8 @@ function ProductVisual({ slug }: { slug: string }) {
       </Plate>
     );
   }
-  if (slug === "observability") return <Plate className="product-plate"><div className="inspect-stack"><span>APP + SDK</span><b>↓</b><span>ERRORS + HOST METRICS</span><b>↓</b><span>GUARDIAN · ROOT CAUSE</span><b>↓</b><span>REVIEW A FIX</span></div></Plate>;
-  return <Plate className="product-plate"><div className="cloud-visual"><div className={`server-rack ${deployed ? "deployed" : ""}`}><i/><i/><i/></div><div className="tunnel-line"><span>GitHub</span><b>→</b><span>your machine</span><b>→</b><span>your domain</span></div><small>{deployed ? "SAMPLE DEPLOYMENT COMPLETE" : "SAMPLE WORKFLOW"}</small><button className="sample-button deploy-button" onClick={() => setDeployed(!deployed)}>{deployed ? "Reset sample" : "Run sample deploy"}</button></div></Plate>;
+  if (slug === "observability") return <Plate className="product-plate"><div className="inspect-stack"><span>ORBIT SDK + SOCKET.IO</span><b>↓</b><span>JAVA CORE + TELEMETRY</span><b>↓</b><span>GUARDIAN PROXY</span><b>↓</b><span>UNIFIED WEB UI</span></div></Plate>;
+  return <Plate className="product-plate"><div className="cloud-visual"><div className={`server-rack ${deployed ? "deployed" : ""}`}><i/><i/><i/></div><div className="tunnel-line"><span>GitHub / .zip</span><b>→</b><span>container</span><b>→</b><span>CF Tunnel</span></div><small>{deployed ? "DNS_OK → TUNNEL_CONNECTED → LIVE" : "CONTROL PLANE · SAMPLE PROBE"}</small><button className="sample-button deploy-button" onClick={() => setDeployed(!deployed)}>{deployed ? "Reset probe" : "Simulate domain attach"}</button></div></Plate>;
 }
 
 function ProductDeck() {
@@ -293,7 +293,7 @@ function ProductDeck() {
   const selected = products.find((p) => p.slug === expanded);
   return <>
     <div className="product-deck">{products.map((product) => <article className={`product-card product-${product.slug}`} key={product.slug} tabIndex={0} aria-label={`${product.name} product card. Open details.`} onClick={(event) => { if ((event.target as HTMLElement).closest("button, a")) return; open(product.slug); }} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(product.slug); } }}>
-      <div className="product-card-copy"><div className="status-line"><span className={product.status === "Live" ? "status-dot live" : "status-dot"}/>{product.status}</div><h3>{product.name}</h3><p>{product.oneLiner}</p><div className="product-card-actions"><button className="text-action" onClick={() => open(product.slug)}>Explore {product.name}<Glyph name="arrow-right" className="h-4 w-4"/></button>{product.url && <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a>}</div></div>
+      <div className="product-card-copy"><div className="status-line"><span className={product.status === "Live" ? "status-dot live" : "status-dot"}/>{product.status}</div><h3>{product.name}</h3><p>{product.oneLiner}</p><div className="product-card-actions"><button className="text-action" onClick={() => open(product.slug)}>Explore {product.name}<Glyph name="arrow-right" className="h-4 w-4"/></button>{product.url ? <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a> : product.repoUrl ? <a className="text-action" href={product.repoUrl} target="_blank" rel="noopener noreferrer">GitHub<Glyph name="arrow-up-right" className="h-4 w-4"/></a> : null}</div></div>
       <ProductVisual slug={product.slug}/>
     </article>)}</div>
     <a className="ghost-slot" href="mailto:admin@theorbit.in?subject=New%20idea%20for%20Orbit" aria-label="Share a new idea with Orbit"><span>Next</span><span>Have a new idea for Orbit? Share it at admin@theorbit.in</span><span aria-hidden="true">↗</span></a>
@@ -388,7 +388,7 @@ function WhereItRuns() {
   const homeOpacity = useTransform(scrollYProgress, [0.28, 0.46], [0, 1]);
   const homeY = useTransform(scrollYProgress, [0.28, 0.46], [22, 0]);
   return <section ref={sectionRef} className="content-section map-section" aria-labelledby="where-it-runs-title">
-    <div className="section-heading"><p className="eyebrow">YOUR ENVIRONMENTS</p><h2 id="where-it-runs-title">Where it runs</h2><p>Orbit Cloud is designed around hardware you choose to operate.</p></div>
+    <div className="section-heading"><p className="eyebrow">YOUR ENVIRONMENTS</p><h2 id="where-it-runs-title">Where it runs</h2><p>Orbit Cloud is built to scale from personal laptops and phones (Windows, macOS, Linux, Android, iOS) to bare-metal servers, VPS, and homelab racks.</p></div>
     <div className="world-plate globe-stage">
       <canvas ref={canvasRef} className="globe-canvas" role="img" aria-label="Interactive three-dimensional dotted globe. Drag with a mouse or touch to spin and tilt the Earth." onPointerDown={handleGlobePointerDown} onPointerMove={handleGlobePointerMove} onPointerUp={handleGlobePointerUp} onPointerCancel={handleGlobePointerUp} />
       <motion.div className="globe-environments" aria-label="Example operating environments" style={{ rotate: reduced ? 0 : environmentRotation }}>
