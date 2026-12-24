@@ -35,6 +35,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Support", href: "/support" },
   { label: "What's New", href: "/updates" },
   { label: "Blog", href: "/blog" },
+  { label: "Us", href: SITE_META.githubOrgUrl, external: true },
 ];
 
 export const FOOTER_SITEMAP = [
