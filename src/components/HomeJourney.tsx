@@ -104,11 +104,11 @@ export default function HomeJourney() {
         <p className="eyebrow">SOFTWARE YOU RUN YOURSELF</p>
         <Wordmark className="hero-wordmark" />
         <h1>Connect <span className="noise-word">noise</span><br/>to <em className="font-script cause-accent">cause.</em></h1>
-        <p className="hero-description">Orbit builds standalone products for film discovery, open-source software search, observability and local cloud deployment. Each stands on its own, with people in control.</p>
+        <p className="hero-description">Orbit builds standalone software products — led by <strong className="hero-lead-product">Orbit Finds</strong> for plain-language open-source repository search, alongside Rushes for film discovery, observability, and local cloud deployment with people in control.</p>
         <div className="hero-actions"><a className="button-light" href="#products">Explore products ↓</a><a className="button-outline" href="#what-is-orbit" onClick={goToWhatIsOrbit}>What is Orbit?</a></div>
         <div className="hero-live-links">
-          <a className="live-link" href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Live now: rushes.theorbit.in <span aria-hidden="true">↗</span></a>
-          <a className="live-link" href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>orbitfinds.theorbit.in <span aria-hidden="true">↗</span></a>
+          <a className="live-link live-link-flagship" href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Main project live: orbitfinds.theorbit.in <span aria-hidden="true">↗</span></a>
+          <a className="live-link" href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Live: rushes.theorbit.in <span aria-hidden="true">↗</span></a>
         </div>
       </motion.div>
 
@@ -130,7 +130,7 @@ export default function HomeJourney() {
         <motion.div className="journey-nodes" style={reduced ? undefined : { opacity: detailOpacity }}>
           <div className="journey-node node-rushes"><a href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Rushes <span aria-hidden="true">↗</span></span><small>LIVE · RUSHES.THEORBIT.IN</small><span className="journey-node-detail">Movies, trailers &amp; watchlists</span></a></div>
           <div className="journey-node node-observability"><a href="#products/observability" onClick={(event) => goToProduct(event, "observability")}><i/><span>Observability</span><small>IN DEVELOPMENT</small><span className="journey-node-detail">App errors &amp; host insight</span></a></div>
-          <div className="journey-node node-finds"><a href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Orbit Finds <span aria-hidden="true">↗</span></span><small>LIVE · ORBITFINDS.THEORBIT.IN</small><span className="journey-node-detail">Search repos by intent</span></a></div>
+          <div className="journey-node node-finds node-finds-flagship"><a href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Orbit Finds <span aria-hidden="true">↗</span></span><small>MAIN LIVE · ORBITFINDS.THEORBIT.IN</small><span className="journey-node-detail">Intent-based open-source search</span></a></div>
           <div className="journey-node node-cloud"><a href="#products/cloud" onClick={(event) => goToProduct(event, "cloud")}><i/><span>Cloud</span><small>IN DEVELOPMENT</small><span className="journey-node-detail">Turn any device into your cloud</span></a></div>
           <div className="journey-next"><a href="mailto:admin@theorbit.in?subject=New%20idea%20for%20Orbit"><i/><span>Next <span aria-hidden="true">↗</span></span><small>SHARE NEW IDEAS</small><span className="journey-node-detail">admin@theorbit.in</span></a></div>
         </motion.div>

@@ -298,9 +298,34 @@ function ProductDeck() {
   };
   return <>
     <div className="product-deck">{products.map((product, index) => {
+      const isFlagship = product.flagship === true;
       const isTicket = product.slug === "rushes";
-      return <article className={`product-card product-${product.slug} ${isTicket ? "product-ticket" : "product-compact-row"}`} key={product.slug} tabIndex={0} aria-label={`${product.name} product card. Open details.`} onClick={(event) => { if ((event.target as HTMLElement).closest("button, a")) return; open(product.slug); }} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(product.slug); } }}>
-        {isTicket ? (
+      return <article className={`product-card product-${product.slug} ${isFlagship ? "product-flagship" : isTicket ? "product-ticket" : "product-compact-row"}`} key={product.slug} tabIndex={0} aria-label={`${product.name} product card. Open details.`} onClick={(event) => { if ((event.target as HTMLElement).closest("button, a")) return; open(product.slug); }} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(product.slug); } }}>
+        {isFlagship ? (
+          <>
+            <div className="product-card-copy">
+              <div className="status-line">
+                <span className="status-dot live" />
+                <span className="flagship-badge">MAIN PROJECT · CURRENTLY LIVE</span>
+              </div>
+              <h3>{product.name}</h3>
+              <p>{product.oneLiner}</p>
+              {PRODUCT_META_LINE[product.slug] && <p className="flagship-specs">{PRODUCT_META_LINE[product.slug]}</p>}
+              <div className="product-card-actions flagship-actions">
+                {product.url && (
+                  <a className="button-light flagship-primary-cta" href={product.url} target="_blank" rel="noopener noreferrer">
+                    Open orbitfinds.theorbit.in <Glyph name="arrow-up-right" className="h-4 w-4" />
+                  </a>
+                )}
+                <button className="text-action" onClick={() => open(product.slug)}>Explore details<Glyph name="arrow-right" className="h-4 w-4" /></button>
+                {product.repoUrl && (
+                  <a className="text-action" href={product.repoUrl} target="_blank" rel="noopener noreferrer">GitHub<Glyph name="arrow-up-right" className="h-4 w-4" /></a>
+                )}
+              </div>
+            </div>
+            <ProductVisual slug={product.slug} />
+          </>
+        ) : isTicket ? (
           <>
             <div className="product-card-copy"><div className="status-line"><span className="status-dot live"/>{product.status}</div><h3>{product.name}</h3><p>{product.oneLiner}</p><div className="product-card-actions"><button className="text-action" onClick={() => open(product.slug)}>Explore {product.name}<Glyph name="arrow-right" className="h-4 w-4"/></button>{product.url && <a className="text-action" href={product.url} target="_blank" rel="noopener noreferrer">{product.url.replace("https://", "")}<Glyph name="arrow-up-right" className="h-4 w-4"/></a>}</div></div>
             <ProductVisual slug={product.slug}/>
@@ -435,7 +460,7 @@ export default function HomeExperience() {
   return <>
     <Intro />
     <HomeJourney />
-    <section className="content-section paper-section products-section" id="products"><div className="section-heading"><p className="eyebrow">FOUR PRODUCTS · FOUR DISTINCT JOBS</p><h2>Our products</h2><p>Each product stands on its own. Explore what is live today and what is in development.</p></div><ProductDeck/></section>
+    <section className="content-section paper-section products-section" id="products"><div className="section-heading"><p className="eyebrow">FOUR PRODUCTS · LED BY ORBIT FINDS</p><h2>Our products</h2><p>Orbit Finds is our main live release today, alongside Rushes and in-development infrastructure tools.</p></div><ProductDeck/></section>
     <WhereItRuns />
     <section className="cta-band"><p>Build with context.<br/><span>Keep control.</span></p><a href="mailto:admin@theorbit.in" className="button-dark">Talk to Orbit <Glyph name="arrow-right" className="h-4 w-4"/></a></section>
   </>;

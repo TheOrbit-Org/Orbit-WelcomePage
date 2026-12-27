@@ -4718,6 +4718,68 @@ a.ghost-slot:hover {
   height: clamp(140px, 17vw, 200px);
 }
 
+.product-card.product-flagship {
+  min-height: 290px;
+  padding: clamp(1.4rem, 3.2vw, 2.5rem);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin-bottom: .35rem;
+  border: 1px solid rgba(255, 59, 29, .55);
+  box-shadow: inset 0 2px 0 var(--signal);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.product-flagship .product-card-copy h3 {
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  margin: .65rem 0 .7rem;
+}
+
+.flagship-badge {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.flagship-specs {
+  margin-top: .85rem !important;
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, .68) !important;
+}
+
+.flagship-actions {
+  margin-top: 1.25rem;
+}
+
+.flagship-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 1rem;
+  font: 11px/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hero-lead-product {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.live-link-flagship {
+  color: var(--paper);
+  border-color: rgba(255, 59, 29, .6);
+}
+
+.node-finds-flagship i {
+  background: var(--signal);
+  box-shadow: 0 0 0 4px rgba(255, 59, 29, .24);
+}
+
+.node-finds-flagship > a > small {
+  color: #ffb4a6;
+}
+
 .product-card.product-compact-row {
   min-height: 0;
   display: grid;
@@ -4786,6 +4848,12 @@ a.ghost-slot:hover {
 }
 
 @media(max-width:800px) {
+  .product-card.product-flagship {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 1.25rem;
+  }
+
   .product-card.product-rushes {
     min-height: 0;
     padding: 1.25rem;

@@ -7,11 +7,11 @@ import { CREATOR_META, SITE_META } from "@content/site";
 export const metadata: Metadata = {
   metadataBase: new URL("https://theorbit.in"),
   title: {
-    default: "Orbit — Software Ecosystem",
+    default: "Orbit — Orbit Finds & Software Ecosystem",
     template: "%s — Orbit",
   },
   description:
-    "Orbit builds standalone software products for film discovery (Rushes), open-source repository search (Orbit Finds), observability, and local cloud deployment — keeping humans in control.",
+    "Orbit builds standalone software products — led by Orbit Finds (open-source repository search at orbitfinds.theorbit.in), Rushes for film discovery, Observability, and Cloud — keeping humans in control.",
   applicationName: "Orbit",
   keywords: [
     "Orbit",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://theorbit.in",
     siteName: "Orbit",
-    title: "Orbit — Software You Run Yourself",
+    title: "Orbit — Orbit Finds & Software You Run Yourself",
     description:
-      "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment, with people in control.",
+      "Led by Orbit Finds (orbitfinds.theorbit.in) for plain-language open-source repository search, alongside Rushes, Observability, and Cloud.",
     images: [
       {
         url: "/opengraph-image",
@@ -97,6 +97,22 @@ export default function RootLayout({
         logo: "https://theorbit.in/icon.svg",
         founder: { "@id": "https://theorbit.in/#creator" },
         sameAs: [SITE_META.githubOrgUrl, CREATOR_META.githubUrl],
+        owns: [
+          {
+            "@type": "SoftwareApplication",
+            name: "Orbit Finds",
+            url: "https://orbitfinds.theorbit.in",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Web",
+          },
+          {
+            "@type": "WebApplication",
+            name: "Rushes",
+            url: "https://rushes.theorbit.in",
+            applicationCategory: "EntertainmentApplication",
+            operatingSystem: "Web",
+          },
+        ],
       },
       {
         "@type": "WebSite",
