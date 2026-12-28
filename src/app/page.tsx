@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     absolute: "Orbit — Orbit Finds & Open Software You Run Yourself",
   },
   description:
-    "Orbit is led by Orbit Finds (orbitfinds.theorbit.in), our live open-source repository search engine — alongside Rushes for film discovery, plus Observability and Cloud.",
+    "Orbit — founded by Parupalli Sai Harshitha — builds standalone software products led by Orbit Finds (orbitfinds.theorbit.in), Rushes, Observability, and Cloud.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Orbit — Orbit Finds & Open Software You Run Yourself",

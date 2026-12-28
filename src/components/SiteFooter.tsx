@@ -121,11 +121,20 @@ export default function SiteFooter() {
                   href={CREATOR_META.siteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="text-[var(--paper)] underline underline-offset-4 hover:text-[var(--signal)]"
+                >
+                  {CREATOR_META.name}
+                </a>{" "}
+                (
+                <a
+                  href={CREATOR_META.siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-[var(--fg-64)] underline underline-offset-4 hover:text-[var(--paper)]"
                 >
                   {CREATOR_META.siteLabel}
                 </a>{" "}
-                (
+                ·{" "}
                 <a
                   href={CREATOR_META.githubUrl}
                   target="_blank"

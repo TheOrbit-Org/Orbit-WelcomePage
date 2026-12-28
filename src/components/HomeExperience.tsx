@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Wordmark from "@/components/Wordmark";
 import Glyph from "@/components/Glyph";
 import { PRODUCTS } from "@content/products";
+import { CREATOR_META } from "@content/site";
 import HomeJourney from "@/components/HomeJourney";
 import worldCountryPolygons from "@/data/world-country-polygons.json";
 
@@ -462,6 +464,30 @@ export default function HomeExperience() {
     <HomeJourney />
     <section className="content-section paper-section products-section" id="products"><div className="section-heading"><p className="eyebrow">FOUR PRODUCTS · LED BY ORBIT FINDS</p><h2>Our products</h2><p>Orbit Finds is our main live release today, alongside Rushes and in-development infrastructure tools.</p></div><ProductDeck/></section>
     <WhereItRuns />
+    <section className="content-section founder-strip" aria-labelledby="home-founder-label">
+      <div className="founder-strip-inner">
+        <div>
+          <p className="eyebrow" id="home-founder-label">{CREATOR_META.role.toUpperCase()}</p>
+          <p className="founder-strip-statement">
+            Orbit is founded and solo-built by{" "}
+            <a href={CREATOR_META.siteUrl} target="_blank" rel="noopener noreferrer" className="about-founder-name">
+              {CREATOR_META.name}
+            </a>.
+          </p>
+        </div>
+        <div className="founder-strip-links">
+          <a className="text-action" href={CREATOR_META.siteUrl} target="_blank" rel="noopener noreferrer">
+            {CREATOR_META.siteLabel} <Glyph name="arrow-up-right" className="h-4 w-4"/>
+          </a>
+          <a className="text-action" href={CREATOR_META.githubUrl} target="_blank" rel="noopener noreferrer">
+            github.com/{CREATOR_META.githubHandle} <Glyph name="arrow-up-right" className="h-4 w-4"/>
+          </a>
+          <Link className="text-action" href="/about#founder">
+            About Orbit <Glyph name="arrow-right" className="h-4 w-4"/>
+          </Link>
+        </div>
+      </div>
+    </section>
     <section className="cta-band"><p>Build with context.<br/><span>Keep control.</span></p><a href="mailto:admin@theorbit.in" className="button-dark">Talk to Orbit <Glyph name="arrow-right" className="h-4 w-4"/></a></section>
   </>;
 }

@@ -7,11 +7,13 @@ export interface NavItem {
 
 export const CREATOR_META = {
   name: "Parupalli Sai Harshitha",
+  alternateName: "Sai Harshitha",
   role: "Founder & Solo Developer",
   siteUrl: "https://parupallisaiharshitha.in",
   siteLabel: "parupallisaiharshitha.in",
   githubUrl: "https://github.com/core-ctrl",
   githubHandle: "core-ctrl",
+  linkedinUrl: "https://www.linkedin.com/in/parupalli-saiharshitha-51087b325",
 } as const;
 
 export const SITE_META = {

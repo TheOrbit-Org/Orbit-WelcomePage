@@ -84,9 +84,15 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://theorbit.in/#creator",
         name: CREATOR_META.name,
+        alternateName: CREATOR_META.alternateName,
         jobTitle: CREATOR_META.role,
         url: CREATOR_META.siteUrl,
-        sameAs: [CREATOR_META.githubUrl],
+        mainEntityOfPage: CREATOR_META.siteUrl,
+        sameAs: [
+          CREATOR_META.siteUrl,
+          CREATOR_META.githubUrl,
+          CREATOR_META.linkedinUrl,
+        ],
       },
       {
         "@type": "Organization",
@@ -96,7 +102,7 @@ export default function RootLayout({
         email: SITE_META.email,
         logo: "https://theorbit.in/icon.svg",
         founder: { "@id": "https://theorbit.in/#creator" },
-        sameAs: [SITE_META.githubOrgUrl, CREATOR_META.githubUrl],
+        sameAs: [SITE_META.githubOrgUrl, CREATOR_META.githubUrl, CREATOR_META.siteUrl],
         owns: [
           {
             "@type": "SoftwareApplication",
