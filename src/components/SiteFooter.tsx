@@ -116,16 +116,6 @@ export default function SiteFooter() {
               <span>© {new Date().getFullYear()}</span>
               <span aria-hidden="true">/</span>
               <span>
-                Founded by{" "}
-                <a
-                  href={CREATOR_META.siteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--paper)] underline underline-offset-4 hover:text-[var(--signal)]"
-                >
-                  {CREATOR_META.name}
-                </a>{" "}
-                (
                 <a
                   href={CREATOR_META.siteUrl}
                   target="_blank"
@@ -134,7 +124,7 @@ export default function SiteFooter() {
                 >
                   {CREATOR_META.siteLabel}
                 </a>{" "}
-                ·{" "}
+                (
                 <a
                   href={CREATOR_META.githubUrl}
                   target="_blank"

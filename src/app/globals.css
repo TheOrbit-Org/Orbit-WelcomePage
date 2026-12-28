@@ -4867,39 +4867,3 @@ a.ghost-slot:hover {
     height: clamp(130px, 42vw, 180px);
   }
 }
-
-.founder-strip {
-  padding: clamp(2.25rem, 5vw, 3.75rem) max(5vw, 1.25rem);
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 1px solid rgba(243, 240, 234, .12);
-}
-
-.founder-strip-inner {
-  max-width: 1120px;
-  margin: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-}
-
-.founder-strip-statement {
-  margin: .75rem 0 0;
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
-  line-height: 1.2;
-  letter-spacing: -.03em;
-  max-width: 640px;
-}
-
-.founder-strip-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.15rem 1.5rem;
-}
-
-.founder-strip-links .text-action {
-  margin-top: 0;
-}
