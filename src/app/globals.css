@@ -1024,7 +1024,7 @@
 }
 
 .intro-wordmark {
-  font-size: clamp(5rem, 18vw, 14rem);
+  font-size: clamp(3rem, 11.5vw, 9rem);
   animation: intro-word .9s cubic-bezier(.2, .8, .2, 1) both;
 }
 
@@ -1699,7 +1699,7 @@
 }
 
 .journey-hero-copy .hero-wordmark {
-  font-size: clamp(4rem, 9vw, 8rem);
+  font-size: clamp(2.8rem, 5.8vw, 5.2rem);
   margin: .3em 0 .15em;
 }
 
@@ -2034,7 +2034,7 @@
   }
 
   .journey-hero-copy .hero-wordmark {
-    font-size: clamp(4.5rem, 18vw, 7rem);
+    font-size: clamp(2.9rem, 12vw, 4.8rem);
   }
 
   .journey-hero-copy h1 {
@@ -3633,7 +3633,7 @@
 }
 
 .footer-wordmark {
-  font-size: 2.6rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.4rem);
   line-height: 1;
 }
 
@@ -3927,7 +3927,7 @@ a.ghost-slot:hover {
   }
 
   .journey-hero-copy .hero-wordmark {
-    font-size: clamp(4rem, 16vw, 6rem);
+    font-size: clamp(2.7rem, 12vw, 4.4rem);
   }
 
   .journey-hero-copy h1 {
@@ -4095,7 +4095,7 @@ a.ghost-slot:hover {
   }
 
   .journey-hero-copy .hero-wordmark {
-    font-size: clamp(3.75rem, 17vw, 5rem);
+    font-size: clamp(2.5rem, 11.5vw, 3.6rem);
   }
 
   .journey-hero-copy h1 {

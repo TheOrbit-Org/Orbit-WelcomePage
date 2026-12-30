@@ -63,13 +63,13 @@ export default function SiteNav() {
   return (
     <header className="orbit-header pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3">
-        {/* Orbit wordmark */}
+        {/* TheOrbit wordmark */}
         <Link
           href="/"
-          aria-label="Orbit Home"
-          className={cn("pointer-events-auto notch-sm inline-flex items-center border border-[var(--line-16)] bg-[var(--ink)] px-4 transition-all hover:border-[var(--paper)] sm:px-5", scrolled ? "py-1" : "py-1.5")}
+          aria-label="TheOrbit Home"
+          className={cn("pointer-events-auto notch-sm inline-flex items-center border border-[var(--line-16)] bg-[var(--ink)] px-3.5 transition-all hover:border-[var(--paper)] sm:px-5", scrolled ? "py-1" : "py-1.5")}
         >
-          <Wordmark className="text-[30px] sm:text-[38px] text-[var(--paper)]" />
+          <Wordmark className="text-[23px] sm:text-[32px] text-[var(--paper)]" />
         </Link>
 
         {/* Center/Right: Floating Pill Navigation */}

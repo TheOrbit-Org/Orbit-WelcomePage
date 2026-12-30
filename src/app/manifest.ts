@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Orbit — Software Ecosystem",
-    short_name: "Orbit",
+    name: "TheOrbit — Software Ecosystem",
+    short_name: "TheOrbit",
     description:
-      "Orbit builds standalone software products for film discovery, open-source software search, observability, and local cloud deployment.",
+      "TheOrbit builds standalone software products for film discovery, open-source software search, observability, and local cloud deployment.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

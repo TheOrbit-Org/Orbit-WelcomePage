@@ -7,15 +7,17 @@ import { CREATOR_META, SITE_META } from "@content/site";
 export const metadata: Metadata = {
   metadataBase: new URL("https://theorbit.in"),
   title: {
-    default: "Orbit — Orbit Finds & Software Ecosystem",
-    template: "%s — Orbit",
+    default: "TheOrbit — Orbit Finds & Open Software Ecosystem",
+    template: "%s — TheOrbit",
   },
   description:
-    "Orbit builds standalone software products — led by Orbit Finds (open-source repository search at orbitfinds.theorbit.in), Rushes for film discovery, Observability, and Cloud — keeping humans in control.",
-  applicationName: "Orbit",
+    "TheOrbit (theorbit.in) builds standalone software products — led by Orbit Finds (open-source repository search at orbitfinds.theorbit.in), Rushes for film discovery, Observability, and Cloud — keeping humans in control.",
+  applicationName: "TheOrbit",
   keywords: [
-    "Orbit",
+    "TheOrbit",
+    "theorbit",
     "theorbit.in",
+    "THEORBIT",
     "Orbit Finds",
     "Rushes",
     "open-source repository search",
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: CREATOR_META.name, url: CREATOR_META.siteUrl }],
   creator: CREATOR_META.name,
-  publisher: "Orbit",
+  publisher: "TheOrbit",
   alternates: {
     canonical: "/",
   },
@@ -45,24 +47,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://theorbit.in",
-    siteName: "Orbit",
-    title: "Orbit — Orbit Finds & Software You Run Yourself",
+    siteName: "TheOrbit",
+    title: "TheOrbit — Orbit Finds & Software You Run Yourself",
     description:
-      "Led by Orbit Finds (orbitfinds.theorbit.in) for plain-language open-source repository search, alongside Rushes, Observability, and Cloud.",
+      "TheOrbit (theorbit.in) builds standalone software led by Orbit Finds (orbitfinds.theorbit.in) for plain-language open-source repository search, alongside Rushes, Observability, and Cloud.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Orbit — Software Ecosystem",
+        alt: "TheOrbit — Software Ecosystem",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Orbit — Software You Run Yourself",
+    title: "TheOrbit — Orbit Finds & Software You Run Yourself",
     description:
-      "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment.",
+      "TheOrbit (theorbit.in) builds standalone software products for open-source repository search, film discovery, observability, and local cloud deployment.",
     images: ["/opengraph-image"],
   },
   icons: {
@@ -98,6 +100,7 @@ export default function RootLayout({
         "@type": "Organization",
         "@id": "https://theorbit.in/#organization",
         name: SITE_META.brandName,
+        alternateName: ["theorbit", "THEORBIT", "The Orbit"],
         url: "https://theorbit.in",
         email: SITE_META.email,
         logo: "https://theorbit.in/icon.svg",
@@ -124,7 +127,8 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": "https://theorbit.in/#website",
         url: "https://theorbit.in",
-        name: "Orbit",
+        name: "TheOrbit",
+        alternateName: ["theorbit", "theorbit.in", "THEORBIT"],
         publisher: { "@id": "https://theorbit.in/#organization" },
       },
     ],

@@ -45,8 +45,8 @@ export default async function LegalDocumentPage({
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="border-x border-[var(--line-08)] px-4 py-8 sm:px-8">
           <div className="legal-masthead">
-            <div><p className="font-mono text-xs uppercase tracking-[.16em]">THE ORBIT / LEGAL CENTER</p><h1 className="font-display text-5xl font-extrabold tracking-[-.05em] sm:text-7xl">{doc.title}</h1><p>{doc.subtitle}</p></div>
-            <div className="legal-seal" aria-label="The Orbit legal center"><span>THE ORBIT</span><i>O</i><small>THEORBIT.IN</small></div>
+            <div><p className="font-mono text-xs uppercase tracking-[.16em]">THEORBIT / LEGAL CENTER</p><h1 className="font-display text-5xl font-extrabold tracking-[-.05em] sm:text-7xl">{doc.title}</h1><p>{doc.subtitle}</p></div>
+            <div className="legal-seal" aria-label="TheOrbit legal center"><span>THEORBIT</span><i>O</i><small>THEORBIT.IN</small></div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--ink)] bg-[var(--paper)] px-4 py-3">
             <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em]">
@@ -127,7 +127,7 @@ export default async function LegalDocumentPage({
               </div>
 
               <p className="mt-8 border border-[var(--line-16)] p-4 text-sm leading-relaxed text-[var(--fg-64)]">
-                Orbit owns and develops the standalone products described here. Product-specific service rules and notices supplement these company policies where needed. For legal or privacy enquiries, contact{" "}
+                TheOrbit owns and develops the standalone products described here. Product-specific service rules and notices supplement these company policies where needed. For legal or privacy enquiries, contact{" "}
                 <a href={`mailto:${SITE_META.email}`} className="text-[var(--ink)] underline underline-offset-4">{SITE_META.email}</a>.
               </p>
             </article>

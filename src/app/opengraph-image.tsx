@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             color: "rgba(243, 240, 234, 0.64)",
           }}
         >
-          <span>ORBIT // SOFTWARE ECOSYSTEM</span>
+          <span>THEORBIT // SOFTWARE ECOSYSTEM</span>
           <span>THEORBIT.IN</span>
         </div>
 

@@ -68,7 +68,7 @@ export default async function BlogPostPage({
         },
         publisher: {
           "@type": "Organization",
-          name: "Orbit",
+          name: "TheOrbit",
           logo: { "@type": "ImageObject", url: "https://theorbit.in/icon.svg" },
         },
         mainEntityOfPage: `https://theorbit.in/blog/${post.slug}`,
@@ -99,7 +99,7 @@ export default async function BlogPostPage({
       <header className="blog-article-hero">
         <div className="mx-auto max-w-[1120px]">
           <Link href="/blog" className="blog-back-link">
-            ← Back to Orbit Journal
+            ← Back to TheOrbit Journal
           </Link>
 
           <div className="blog-article-meta">

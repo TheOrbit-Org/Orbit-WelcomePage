@@ -17,14 +17,14 @@ export const CREATOR_META = {
 } as const;
 
 export const SITE_META = {
-  brandName: "Orbit",
+  brandName: "TheOrbit",
   domain: "theorbit.in",
   email: "admin@theorbit.in",
   githubOrgUrl: "https://github.com/TheOrbit-Org",
   principle: "Your tools, your machine, a human in control.",
-  heroEyebrow: "ORBIT — SOFTWARE YOU RUN YOURSELF",
+  heroEyebrow: "THEORBIT — SOFTWARE YOU RUN YOURSELF",
   heroLead:
-    "Orbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment — useful software designed to keep people in control.",
+    "TheOrbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment — useful software designed to keep people in control.",
   tagline:
     "Independent software products built to be useful, understandable, and human-controlled.",
   visionEnquiryLine:

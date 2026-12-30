@@ -8,7 +8,7 @@ import Glyph from "@/components/Glyph";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Engineering stories, technical discoveries, and product launches from Orbit — featuring Orbit Finds.",
+    "Engineering stories, technical discoveries, and product launches from TheOrbit — featuring Orbit Finds.",
   alternates: { canonical: "/blog" },
 };
 
@@ -19,7 +19,7 @@ export default function BlogPage() {
     <div className="blog-page">
       <section className="subpage-hero blog-hero">
         <div className="subpage-copy">
-          <p className="eyebrow">THE ORBIT JOURNAL</p>
+          <p className="eyebrow">THEORBIT JOURNAL</p>
           <h1>
             Notes from
             <br />
@@ -27,7 +27,7 @@ export default function BlogPage() {
           </h1>
           <p>
             Technical discoveries, experiments, and product engineering from the
-            people building Orbit.
+            people building TheOrbit.
           </p>
           <div className="hero-actions">
             <Link className="button-light" href={`/blog/${featured.slug}`}>
@@ -40,7 +40,7 @@ export default function BlogPage() {
               rel="noopener noreferrer"
               className="button-outline"
             >
-              Orbit on GitHub{" "}
+              TheOrbit on GitHub{" "}
               <Glyph name="arrow-up-right" className="h-4 w-4" />
             </a>
           </div>
@@ -62,7 +62,7 @@ export default function BlogPage() {
           <h2>
             Latest from{" "}
             <br />
-            <em>Orbit.</em>
+            <em>TheOrbit.</em>
           </h2>
         </div>
 

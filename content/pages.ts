@@ -28,7 +28,7 @@ export const GHOST_CHANGELOG_ENTRIES = [
   },
   {
     tag: "FORMAT PREVIEW",
-    product: "Orbit",
+    product: "TheOrbit",
     summary:
       "Future product updates, feature releases, improvements, and fixes will continue to appear here as they ship.",
   },

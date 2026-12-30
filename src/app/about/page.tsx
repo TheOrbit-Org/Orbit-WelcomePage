@@ -3,12 +3,12 @@ import Glyph from "@/components/Glyph";
 import { CREATOR_META, SITE_META } from "@content/site";
 
 export const metadata: Metadata = {
-  title: "About Orbit",
+  title: "About TheOrbit",
   description:
-    `Why Orbit exists: an independent software ecosystem solo-built by ${CREATOR_META.name} (${CREATOR_META.siteLabel}) to make useful software that keeps people in control.`,
+    `Why TheOrbit (theorbit.in) exists: an independent software ecosystem solo-built by ${CREATOR_META.name} (${CREATOR_META.siteLabel}) to make useful software that keeps people in control.`,
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Orbit",
+    title: "About TheOrbit",
     description: `Solo-built independent software by ${CREATOR_META.name} (${CREATOR_META.siteLabel}).`,
     url: "https://theorbit.in/about",
   },
@@ -37,14 +37,14 @@ export default function AboutPage() {
     <div className="about-story-page">
       <section className="subpage-hero about-story-hero">
         <div className="subpage-copy">
-          <p className="eyebrow">ABOUT ORBIT · WHY IT EXISTS</p>
+          <p className="eyebrow">ABOUT THEORBIT · WHY IT EXISTS</p>
           <h1>Solo-built software for <em className="font-script">real work.</em></h1>
           <p>
-            Orbit is built independently by a solo developer who wants to make focused software that helps people in the middle of real work — without unnecessary bloat.
+            TheOrbit is built independently by a solo developer who wants to make focused software that helps people in the middle of real work — without unnecessary bloat.
           </p>
         </div>
         <div className="about-story-art cyan-plate" aria-label="Useful software, made with care">
-          <div className="about-art-index"><span>ORBIT / ABOUT</span><span>01—03</span></div>
+          <div className="about-art-index"><span>THEORBIT / ABOUT</span><span>01—03</span></div>
           <p className="about-art-statement">BUILD<br/><em>WHAT</em><br/>HELPS.</p>
           <div className="about-art-footer"><i/><span>INDEPENDENT PRODUCTS · SOLO DEVELOPED</span></div>
         </div>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <p className="eyebrow">THE REASON BEHIND THE WORK</p>
           <h2>Useful software should make the work easier.</h2>
           <p>
-            Each Orbit product is built for a distinct job. Every one stands on its own; they share one way of treating the people using them.
+            Each TheOrbit product is built for a distinct job. Every one stands on its own; they share one way of treating the people using them.
           </p>
         </div>
         <div className="about-principles">
