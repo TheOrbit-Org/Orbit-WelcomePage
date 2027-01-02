@@ -8,7 +8,7 @@ export interface NavItem {
 export const CREATOR_META = {
   name: "Parupalli Sai Harshitha",
   alternateName: "Sai Harshitha",
-  role: "Founder & Solo Developer",
+  role: "Founder",
   siteUrl: "https://parupallisaiharshitha.in",
   siteLabel: "parupallisaiharshitha.in",
   githubUrl: "https://github.com/core-ctrl",
@@ -22,27 +22,28 @@ export const SITE_META = {
   email: "admin@theorbit.in",
   githubOrgUrl: "https://github.com/TheOrbit-Org",
   principle: "Your tools, your machine, a human in control.",
-  heroEyebrow: "THEORBIT — SOFTWARE YOU RUN YOURSELF",
+  heroEyebrow: "THEORBIT — OPEN SOFTWARE & CUSTOM BUILDS",
   heroLead:
-    "TheOrbit builds standalone products for film discovery, open-source software search, observability, and local cloud deployment — useful software designed to keep people in control.",
+    "TheOrbit builds open-source software — led by Orbit Finds and Rushes today, with OrbitDeck (self-hosted PaaS, Firewall & Bot Protection, CDN, and lightweight AI ops) upcoming — alongside tailored builds shaped around what you need.",
   tagline:
-    "Independent software products built to be useful, understandable, and human-controlled.",
+    "Open-source platforms and tailored software builds kept simple and under your control.",
   visionEnquiryLine:
-    "For custom architecture or partnership enquiries, write to admin@theorbit.in.",
+    "Planning a custom web app, platform, or self-hosted setup? Share what you need at admin@theorbit.in.",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Products", href: "/#products", scrollId: "products" },
+  { label: "Services", href: "/#services", scrollId: "services" },
   { label: "About", href: "/about" },
-  { label: "Support", href: "/support" },
   { label: "What's New", href: "/updates" },
   { label: "Blog", href: "/blog" },
-  { label: "Us", href: SITE_META.githubOrgUrl, external: true },
+  { label: "Support", href: "/support" },
 ];
 
 export const FOOTER_SITEMAP = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/#products" },
+  { label: "Services", href: "/#services" },
   { label: "About", href: "/about" },
   { label: "Support", href: "/support" },
   { label: "What's New", href: "/updates" },

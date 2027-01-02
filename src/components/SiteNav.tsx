@@ -28,10 +28,11 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
-  // Smoothly scroll to #products after cross-page navigation to /#products
+  // Smoothly scroll to #products or #services after cross-page navigation
   useEffect(() => {
-    if (pathname === "/" && window.location.hash === "#products") {
-      const el = document.getElementById("products");
+    const hash = window.location.hash;
+    if (pathname === "/" && (hash === "#products" || hash === "#services")) {
+      const el = document.getElementById(hash.slice(1));
       if (el) {
         requestAnimationFrame(() => {
           el.scrollIntoView({ behavior: "smooth", block: "start" });

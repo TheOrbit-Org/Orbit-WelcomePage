@@ -7,7 +7,7 @@ export interface ProductHowItWorksStep {
 export interface ProductEntry {
   slug: string;
   name: string;
-  status: "Live" | "In development";
+  status: "Live" | "Upcoming";
   flagship?: boolean;
   oneLiner: string;
   description: string;
@@ -25,36 +25,36 @@ export const PRODUCTS: ProductEntry[] = [
     status: "Live",
     flagship: true,
     oneLiner:
-      "Our main live project — an open-source repository search engine built around plain-language intent, honest licensing, and zero heavy ML overhead.",
+      "An open-source repository search engine for discovering tools, self-hosted apps, and local AI runtimes using plain everyday language.",
     description:
-      "An ultra-lightweight, open-source software discovery platform for finding verified open-source tools, local AI runtimes, self-hosted apps, public APIs, and genuinely free developer services—searchable by plain-language intent instead of popularity alone.",
+      "Orbit Finds helps developers and builders find reliable open-source repositories, public APIs, and self-hosted alternatives by describing what they want to solve — with clear license checks and fast results.",
     honestNote:
-      "Open source under GNU AGPL-3.0. Built 100% in pure TypeScript (Node.js) to stay serverless-friendly with zero Python, PyTorch, ONNX, or GPU runtime overhead.",
+      "Live now and open source under GNU AGPL-3.0. Built in pure TypeScript on Node.js with zero heavy GPU overhead.",
     howItWorks: [
       {
         step: "01",
-        label: "Normalize & Parse",
+        label: "Understand Intent",
         detail:
-          "Fix typos and slang, then parse plain-language intent (alternatives, free, self-hosted, and domain categories).",
+          "Normalizes typos and turns plain-language questions into clean search signals for open-source alternatives.",
       },
       {
         step: "02",
-        label: "BM25 + Micro-Model",
+        label: "Fast Hybrid Scoring",
         detail:
-          "Score with field-weighted BM25 and orbit-discovery-slm-v1 (~483 KB JSON weights, ~0.15 ms avg inference).",
+          "Combines field-weighted BM25 search with a compact ~483 KB discovery model (~0.15 ms inference).",
       },
       {
         step: "03",
-        label: "Fuse & Verify",
+        label: "Clear Verification",
         detail:
-          "Rank via Reciprocal Rank Fusion (RRF) and surface OSI license verification or 'Verify before download' flags.",
+          "Ranks results with Reciprocal Rank Fusion and highlights verified open-source licenses clearly.",
       },
     ],
     capabilities: [
-      "Pure TypeScript hybrid search engine (204-query eval: hit@1 83.8%, hit@5 98.5%, MRR 0.906)",
-      "Transparent verification distinguishing OSI-approved open source, open core, and free services",
-      "Automated daily repository ingestion & GitHub Trending sync at 03:00 UTC (475+ cataloged tools)",
-      "User workspace with Collections, Ideas, Submissions, and React Flow Architecture Diagram Studio",
+      "Pure TypeScript hybrid search engine (204-query eval: 83.8% hit@1, 98.5% hit@5, 0.906 MRR)",
+      "Clear license labels distinguishing OSI-approved open source and community projects",
+      "Daily repository sync and curated collections across self-hosted tools and developer utilities",
+      "Built-in Collections, Ideas, and Architecture Diagram workspace",
     ],
     url: "https://orbitfinds.theorbit.in",
     repoUrl: "https://github.com/TheOrbit-Org/Orbitfinds",
@@ -64,117 +64,77 @@ export const PRODUCTS: ProductEntry[] = [
     name: "Rushes",
     status: "Live",
     oneLiner:
-      "A full-stack movie social platform for cinematic discovery, Takes, watchlists, and real-time watch parties.",
+      "A film discovery and social network for cinephiles — with instant TMDB search, watchlists, community Takes, and real-time watch parties.",
     description:
-      "Rushes is a full-stack Next.js movie social platform powered by TMDB metadata, combining film & series discovery, autoplaying HD trailers, social feeds (\"Takes\"), real-time chat, watchlists, and a custom recommendation engine.",
+      "Rushes lets movie fans search films, watch global trailers, organize watchlists, share reviews (Takes), and sync live watch parties in real time.",
     honestNote:
-      "Open source under MIT License. Rushes is a discovery tool powered by TMDB metadata — no video content is hosted or streamed.",
+      "Live now and open source under the MIT License. Uses TMDB discovery metadata without hosting or streaming copyrighted video.",
     howItWorks: [
       {
         step: "01",
-        label: "Discover & Preview",
+        label: "Discover & Cache",
         detail:
-          "Browse trending films & series cached via Upstash Redis and watch HD trailers in a floating modal.",
+          "Next.js BFF API routes keep external keys private while caching hot TMDB endpoints in Upstash Redis.",
       },
       {
         step: "02",
-        label: "Share Takes & Chat",
+        label: "Social Takes & Watchlists",
         detail:
-          "Post reviews (\"Takes\"), follow cinephiles, and sync live chats or watch parties over Supabase WebSockets.",
+          "Save favorites and post reviews backed by MongoDB and hybrid local guest state.",
       },
       {
         step: "03",
-        label: "Tailored & Routed",
+        label: "Real-Time Watch Parties",
         detail:
-          "Get recommendations from a custom decision engine and jump straight to official OTT streaming platforms.",
+          "WebSockets handle live party sync, notifications, and chat independently of core API routes.",
       },
     ],
     capabilities: [
-      "Social Feeds (\"Takes\"): post reviews, follow users, like posts, and report abuse",
-      "Real-time peer-to-peer chat, live notifications, and watch party sync via Supabase WebSockets",
-      "Custom recommendation decision engine driven by watch history and onboarding preferences",
-      "Upstash Redis caching in front of a secure Next.js TMDB BFF proxy + global YouTube trailer modal",
-      "JWT & NextAuth authentication with 2-step OTP verification, plus a decoupled moderation console",
+      "Instant film lookup, autoplaying trailers, and tailored movie recommendations",
+      "Social Takes feed, follow graphs, watchlists, and OTT referral routing",
+      "Live Watch Party synchronization over WebSockets",
+      "Decoupled admin moderation console and automated MongoDB snapshots",
     ],
     url: "https://rushes.theorbit.in",
     repoUrl: "https://github.com/core-ctrl/Rushes",
   },
   {
-    slug: "observability",
-    name: "Observability",
-    status: "In development",
-    oneLiner:
-      "Web interface unifying application telemetry, host infrastructure, Guardian root-cause assistance, and Orbit SDKs.",
-    description:
-      "Orbit Observability is a Next.js web interface for the Orbit observability project — connecting to the Java core API for account, project, telemetry, and infrastructure routes, proxying Guardian assistance, and streaming realtime events via Socket.IO.",
-    honestNote:
-      "In development — Frontend web interface published first. Some account/billing/quota features are not yet backed by API data, and the browser IDE is paused while workspace and terminal services are unfinished.",
-    howItWorks: [
-      {
-        step: "01",
-        label: "BFF & Auth",
-        detail:
-          "Proxies API requests through Next.js with HttpOnly session & CSRF cookies, supporting local mode or Orbit Central Auth SSO.",
-      },
-      {
-        step: "02",
-        label: "Stream & Inspect",
-        detail:
-          "Connects to the Java core API, Orbit SDK telemetry clients, Recharts views, and Socket.IO realtime streams.",
-      },
-      {
-        step: "03",
-        label: "Guardian Proxy",
-        detail:
-          "Java core proxies Guardian requests so teams can examine error context alongside infrastructure signals.",
-      },
-    ],
-    capabilities: [
-      "Next.js 15 & React 18 frontend with Zustand state, Recharts metric views, and Socket.IO realtime client",
-      "Same-origin BFF proxy with HttpOnly session & CSRF cookies plus Orbit Central Auth OIDC integration",
-      "Connects to the Java core API for project, telemetry, and infrastructure routes + Orbit SDK clients",
-      "Guardian root-cause assistance proxied via core API (browser IDE currently paused while terminal services finish)",
-    ],
-    url: null,
-    repoUrl: "https://github.com/TheOrbit-Org/THE-ORBIT-Observability-",
-  },
-  {
     slug: "cloud",
-    name: "Cloud",
-    status: "In development",
+    name: "OrbitDeck",
+    status: "Upcoming",
     oneLiner:
-      "Turn any device—from a personal laptop or phone to a dedicated production server—into your own self-hostable PaaS.",
+      "Upcoming open-source PaaS and edge security platform for deploying apps, databases, Edge Firewall, Bot Protection, CDN caching, and lightweight 0.5B AI diagnostics on your own hardware.",
     description:
-      "Orbit Cloud is a self-hostable Platform-as-a-Service (PaaS) built to scale from personal devices (Windows, macOS, Linux, Android, iOS) to bare-metal servers, VPS, and homelab racks without manual reverse-proxy setup or router port forwarding.",
+      "OrbitDeck brings app deployment, managed databases, custom domains, Cloudflare Tunnels, Edge Firewall & Bot Protection, separated CDN caching, and lightweight 0.5B Guardian AI operations into one open-source control plane.",
     honestNote:
-      "In development (Apache-2.0) — Frontend Control Plane published first; the backend orchestration engine, local runtime daemon, and cross-platform installers are under active development.",
+      "Upcoming release — built in the open so you can run workloads, bot defense, and AI ops on your own laptop, VPS, or server.",
     howItWorks: [
       {
         step: "01",
-        label: "Deploy Workload",
+        label: "Deploy Apps & Databases",
         detail:
-          "Deploy containerized workloads from public GitHub repos or browser-packaged local folders / .zip archives (fflate).",
+          "Launch workloads from GitHub or project archives with live logs, isolated containers, and encrypted database credentials.",
       },
       {
         step: "02",
-        label: "Verify & Stream",
+        label: "Edge Firewall, Bot Protection & CDN",
         detail:
-          "Track container lifecycle (BUILDING → STARTING → RUNNING), health checks, plain-text SSE logs, and encrypted env vars.",
+          "Stop floods and abusive bots with L7 rules, challenges, rate limits, and clean CDN caching and redirects.",
       },
       {
         step: "03",
-        label: "Attach Tunnel",
+        label: "Plan-First Guardian AI & Rollback",
         detail:
-          "Expose services on custom domains via Cloudflare Tunnel (DNS → Tunnel → HTTPS probe) while keeping the control plane private.",
+          "A compact 0.5B model inspects host context and proposes step-by-step plans you approve before any change runs.",
       },
     ],
     capabilities: [
-      "Next.js 16 + React 19 Frontend Control Plane with HttpOnly SameSite=Strict session cookies, CSRF validation, and strict CSP",
-      "Cloudflare & Tunnel Management: write-only API token verification, tunnel creation, and plain-text cloudflared logs",
-      "Workload Deploy & Live Inspection from GitHub or fflate .zip packaging with SSE logs and write-only encrypted env vars",
-      "Custom Domain Attach with end-to-end DNS, tunnel, and HTTPS probe timeline (PENDING → DNS_OK → TUNNEL_CONNECTED → LIVE)",
+      "Self-hosted PaaS control plane for containers, Git deploys, databases, and mobile companion access",
+      "Edge Firewall & Bot Protection: OWASP L7 inspection, IP/CIDR/country rules, and Attack Mode challenges",
+      "Separate CDN view with static caching, redirects (301/302), cache purge, and traffic breakdown",
+      "Lightweight 0.5B AI diagnostics with Plan-First approvals, RBAC enforcement, and instant rollback",
     ],
-    url: null,
+    url: "https://orbitdeck.theorbit.in",
     repoUrl: "https://github.com/TheOrbit-Org/OrbitCloud",
   },
 ];

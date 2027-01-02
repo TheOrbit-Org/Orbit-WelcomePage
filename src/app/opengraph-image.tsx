@@ -80,7 +80,7 @@ export default function OpenGraphImage() {
         >
           <span>Your tools, your machine, a human in control.</span>
           <span style={{ color: "#FF3B1D" }}>
-            RUSHES / ORBIT FINDS / OBSERVABILITY / CLOUD
+            ORBIT FINDS / RUSHES / ORBITDECK (UPCOMING) / BOT PROTECTION
           </span>
         </div>
       </div>

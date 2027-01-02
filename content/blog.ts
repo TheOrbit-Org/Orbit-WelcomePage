@@ -354,6 +354,115 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "orbitdeck-edge-security-and-ai",
+    title:
+      "Inside OrbitDeck & Guardian AI: Open-Source PaaS with Edge Firewall, Bot Protection, and CDN",
+    metaDescription:
+      "How OrbitDeck combines simple app and database deployments with a built-in Edge Firewall, Bot Protection, CDN caching, and the lightweight 0.5B Orbit Guardian AI engine.",
+    category: "Infrastructure / Security / AI",
+    publishedLabel: "02 January 2027",
+    readingTime: "4 min read",
+    excerpt:
+      "OrbitDeck brings app hosting, managed databases, edge CDN, bot protection, and lightweight local AI operations together into one open-source platform you run on your own hardware.",
+    liveUrl: "https://orbitdeck.theorbit.in",
+    repoUrl: "https://github.com/core-ctrl",
+    license: "Open Source",
+    highlights: [
+      { label: "Platform", value: "OrbitDeck (orbitdeck.theorbit.in)" },
+      { label: "Edge Layer", value: "Firewall, Bot Protection & CDN" },
+      { label: "AI Runtime", value: "Orbit Guardian 0.5B QLoRA" },
+      { label: "Model", value: "100% Open Source" },
+    ],
+    stack: [
+      {
+        layer: "Deployment Control Plane",
+        technology:
+          "Push apps, APIs, and managed databases from Git or containers onto your own laptop, VPS, or bare-metal server.",
+      },
+      {
+        layer: "Edge Firewall & Bot Protection",
+        technology:
+          "Real-time rate limiting, challenge checks, IP/ASN rules, and automated bot defense in front of every hosted route.",
+      },
+      {
+        layer: "Built-In CDN & Routing",
+        technology:
+          "Edge caching headers, HTTPS termination, clean reverse proxy rules, and Cloudflare Tunnel support out of the box.",
+      },
+      {
+        layer: "Orbit Guardian (0.5B SLM)",
+        technology:
+          "A lightweight cybersecurity-trained small language model tuned for crash insight, firewall planning, and safe rollback.",
+      },
+    ],
+    docs: [
+      {
+        label: "Open OrbitDeck Live",
+        href: "https://orbitdeck.theorbit.in",
+      },
+      {
+        label: "TheOrbit GitHub",
+        href: "https://github.com/core-ctrl",
+      },
+    ],
+    securityPoints: [
+      "Plan-First AI Operations: Orbit Guardian inspects live state and prepares a clear step-by-step plan before any firewall or network change is approved.",
+      "Always-On Bot Defense: Bad bots and abusive bursts are filtered at the edge before they reach your application processes.",
+      "Zero Heavyweight Tax: The 0.5B model loads lazily and stays quiet when idle so your apps keep the server's CPU and memory.",
+      "Complete Ownership: Open-source software with no vendor lock-in — your servers, your keys, and your logs stay with you.",
+    ],
+    sections: [
+      {
+        id: "one-platform",
+        heading: "Infrastructure That Protects Itself",
+        paragraphs: [
+          "Running your own server usually means stitching together separate tools for hosting, reverse proxies, firewalls, bot defense, and monitoring. OrbitDeck combines those layers cleanly inside a single open-source control plane at orbitdeck.theorbit.in.",
+        ],
+        bullets: [
+          "App & Database Hosting: deploy containers and storage without wrestling raw server scripts.",
+          "Bot Protection & Firewall: block bad traffic, rate-limit floods, and enforce edge rules in one view.",
+          "CDN & Clean Domains: speed up static assets and keep custom domains over HTTPS without complex proxy files.",
+        ],
+      },
+      {
+        id: "guardian-gravity",
+        heading: "Plan-First Firewall Gravity (0.5B AI)",
+        paragraphs: [
+          "Instead of bolting on a heavy cloud chatbot, Orbit Guardian adapts a compact 0.5B cybersecurity model with DevOps, networking, and Caddy/firewall awareness:",
+        ],
+        steps: [
+          {
+            title: "01. Inspect Live Infrastructure",
+            detail:
+              "Reads real container health, open ports, tunnel status, and traffic anomalies directly from your host.",
+          },
+          {
+            title: "02. Build a Transparent Plan",
+            detail:
+              "Presents exact proposed changes, affected routes, and rollback steps so an operator approves before execution.",
+          },
+          {
+            title: "03. Execute Safely & Verify",
+            detail:
+              "Applies only allowlisted actions through the backend and confirms services remain reachable afterward.",
+          },
+          {
+            title: "04. Instant Rollback Protection",
+            detail:
+              "Keeps the prior known-good configuration ready if any network check fails verification.",
+          },
+        ],
+      },
+      {
+        id: "open-by-default",
+        heading: "Open Source First, Always",
+        paragraphs: [
+          "OrbitDeck, Orbit Guardian, and Orbit Finds are released openly under TheOrbit so developers and teams can inspect the code, run it on any hardware, and rely on it without artificial gates.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

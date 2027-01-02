@@ -3,15 +3,15 @@ import HomeExperience from "@/components/HomeExperience";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "TheOrbit — Orbit Finds & Open Software You Run Yourself",
+    absolute: "TheOrbit — Orbit Finds, Rushes, Upcoming OrbitDeck & Custom Builds",
   },
   description:
-    "TheOrbit (theorbit.in) — founded by Parupalli Sai Harshitha — builds standalone software products led by Orbit Finds (orbitfinds.theorbit.in), alongside Rushes, Observability, and Cloud.",
+    "TheOrbit (theorbit.in) builds open-source software led by Orbit Finds and Rushes, with OrbitDeck (self-hosted PaaS, firewall & bot protection) upcoming — plus custom builds shaped around what you need.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "TheOrbit — Orbit Finds & Open Software You Run Yourself",
+    title: "TheOrbit — Open Software & Custom Builds",
     description:
-      "Main project currently live: Orbit Finds (orbitfinds.theorbit.in) by TheOrbit, plus Rushes, Observability, and Cloud.",
+      "Orbit Finds and Rushes live today, OrbitDeck upcoming, plus custom software builds from TheOrbit.",
     url: "https://theorbit.in",
   },
 };
@@ -20,7 +20,7 @@ export default function HomePage() {
   const productsJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "TheOrbit Software Products",
+    name: "TheOrbit Products",
     itemListElement: [
       {
         "@type": "ListItem",
@@ -33,21 +33,35 @@ export default function HomePage() {
           operatingSystem: "Web",
           license: "https://www.gnu.org/licenses/agpl-3.0.html",
           description:
-            "TheOrbit's main live project: an open-source repository search engine powered by pure TypeScript hybrid intent search, honest license verification, and daily catalog discovery.",
+            "Open-source repository search engine powered by pure TypeScript hybrid intent search and honest license verification.",
         },
       },
       {
         "@type": "ListItem",
         position: 2,
         item: {
-          "@type": "WebApplication",
+          "@type": "SoftwareApplication",
           name: "Rushes",
           url: "https://rushes.theorbit.in",
-          applicationCategory: "EntertainmentApplication",
+          applicationCategory: "WebApplication",
           operatingSystem: "Web",
           license: "https://opensource.org/licenses/MIT",
           description:
-            "Full-stack Next.js movie social platform powered by TMDB metadata, featuring Takes social feeds, real-time Supabase WebSocket chat, Upstash Redis caching, and custom recommendations.",
+            "Film discovery and social network for cinephiles with instant search, watchlists, community Takes, and Watch Parties.",
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        item: {
+          "@type": "SoftwareApplication",
+          name: "OrbitDeck",
+          url: "https://orbitdeck.theorbit.in",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web, Linux, Windows, macOS",
+          license: "https://opensource.org/licenses/Apache-2.0",
+          description:
+            "Upcoming open-source PaaS and edge security control plane with app deployment, databases, firewall, bot protection, CDN caching, and Cloudflare Tunnel routing.",
         },
       },
     ],

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s — TheOrbit",
   },
   description:
-    "TheOrbit (theorbit.in) builds standalone software products — led by Orbit Finds (open-source repository search at orbitfinds.theorbit.in), Rushes for film discovery, Observability, and Cloud — keeping humans in control.",
+    "TheOrbit (theorbit.in) builds open-source software — Orbit Finds and Rushes live today, with OrbitDeck (self-hosted PaaS, firewall & bot protection) upcoming — plus custom software builds.",
   applicationName: "TheOrbit",
   keywords: [
     "TheOrbit",
@@ -20,11 +20,10 @@ export const metadata: Metadata = {
     "THEORBIT",
     "Orbit Finds",
     "Rushes",
-    "open-source repository search",
-    "self-hosted software",
-    "developer tools",
-    "observability",
-    "Orbit Cloud",
+    "OrbitDeck",
+    "open-source software",
+    "bot protection",
+    "custom software builds",
   ],
   authors: [{ name: CREATOR_META.name, url: CREATOR_META.siteUrl }],
   creator: CREATOR_META.name,
@@ -48,9 +47,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://theorbit.in",
     siteName: "TheOrbit",
-    title: "TheOrbit — Orbit Finds & Software You Run Yourself",
+    title: "TheOrbit — Open Software & Custom Builds",
     description:
-      "TheOrbit (theorbit.in) builds standalone software led by Orbit Finds (orbitfinds.theorbit.in) for plain-language open-source repository search, alongside Rushes, Observability, and Cloud.",
+      "TheOrbit (theorbit.in) builds open-source software (Orbit Finds, Rushes, and upcoming OrbitDeck) and tailored custom builds kept under human control.",
     images: [
       {
         url: "/opengraph-image",
@@ -62,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TheOrbit — Orbit Finds & Software You Run Yourself",
+    title: "TheOrbit — Open Software & Custom Builds",
     description:
-      "TheOrbit (theorbit.in) builds standalone software products for open-source repository search, film discovery, observability, and local cloud deployment.",
+      "TheOrbit (theorbit.in) builds Orbit Finds, Rushes, upcoming OrbitDeck (PaaS, firewall & bot protection), and tailored custom builds.",
     images: ["/opengraph-image"],
   },
   icons: {
@@ -115,11 +114,18 @@ export default function RootLayout({
             operatingSystem: "Web",
           },
           {
-            "@type": "WebApplication",
+            "@type": "SoftwareApplication",
             name: "Rushes",
             url: "https://rushes.theorbit.in",
-            applicationCategory: "EntertainmentApplication",
+            applicationCategory: "WebApplication",
             operatingSystem: "Web",
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "OrbitDeck",
+            url: "https://orbitdeck.theorbit.in",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Linux, Windows, macOS, Web",
           },
         ],
       },

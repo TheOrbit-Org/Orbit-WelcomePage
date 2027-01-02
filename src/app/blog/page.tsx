@@ -21,7 +21,7 @@ export default function BlogPage() {
         <div className="subpage-copy">
           <p className="eyebrow">THEORBIT JOURNAL</p>
           <h1>
-            Notes from
+            Stories from
             <br />
             the <em>work.</em>
           </h1>

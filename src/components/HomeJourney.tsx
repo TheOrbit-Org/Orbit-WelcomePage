@@ -34,6 +34,8 @@ export default function HomeJourney() {
   const desktopRotate = useTransform(progress, [0, .16, .36, .58, .78, 1], [0, -7, 8, -5, 3, 0]);
   const mobileRotate = useTransform(progress, [0, .16, .36, .58, .78, 1], [0, -3, 7, -5, 2, 0]);
   const heroOpacity = useTransform(progress, [0, .18, .34], [1, 1, 0]);
+  const heroPointerEvents = useTransform(progress, (value) => (value > 0.25 ? "none" : "auto"));
+  const boardZIndex = useTransform(progress, (value) => (value > 0.25 ? 6 : 3));
   const routeLength = useTransform(progress, [.04, .72], [0, 1]);
   const routeOpacity = useTransform(progress, [0, .06, .74, .9, 1], [0, 1, 1, 0, 0]);
   const mapLength = useTransform(progress, [.42, .88], [0, 1]);
@@ -42,9 +44,9 @@ export default function HomeJourney() {
   const emblemOpacity = useTransform(progress, [0, .28, .48], [1, .8, 0]);
 
   const boardStyle = reduced
-    ? { x: 0, y: 0, rotate: 0, left: "3%", top: "4.5%", width: "94%", height: "91%" }
-    : { x: mobile ? mobileX : desktopX, y: mobile ? mobileY : desktopY, rotate: mobile ? mobileRotate : desktopRotate, left: mobile ? mobileLeft : desktopLeft, top: mobile ? mobileTop : desktopTop, width: mobile ? mobileWidth : desktopWidth, height: mobile ? mobileHeight : desktopHeight };
-  const reducedHero = reduced ? { opacity: 1 } : { opacity: heroOpacity };
+    ? { x: 0, y: 0, rotate: 0, left: "3%", top: "4.5%", width: "94%", height: "91%", zIndex: 6 }
+    : { x: mobile ? mobileX : desktopX, y: mobile ? mobileY : desktopY, rotate: mobile ? mobileRotate : desktopRotate, left: mobile ? mobileLeft : desktopLeft, top: mobile ? mobileTop : desktopTop, width: mobile ? mobileWidth : desktopWidth, height: mobile ? mobileHeight : desktopHeight, zIndex: boardZIndex };
+  const reducedHero = reduced ? { opacity: 1 } : { opacity: heroOpacity, pointerEvents: heroPointerEvents };
   const route = mobile
     ? "M500 750 C 760 670 900 720 800 850 C 700 950 390 900 500 500"
     : "M760 500 C 900 340 920 530 820 650 C 730 760 650 840 500 830 C 360 820 400 670 500 500";
@@ -101,10 +103,10 @@ export default function HomeJourney() {
     </svg>
     <div className="journey-pin">
       <motion.div className="journey-hero-copy" style={reducedHero}>
-        <p className="eyebrow">SOFTWARE YOU RUN YOURSELF</p>
+        <p className="eyebrow">OPEN-SOURCE PRODUCTS &amp; CUSTOM SOFTWARE</p>
         <Wordmark className="hero-wordmark" />
         <h1>Connect <span className="noise-word">noise</span><br/>to <em className="font-script cause-accent">cause.</em></h1>
-        <p className="hero-description">TheOrbit builds standalone software products — led by <strong className="hero-lead-product">Orbit Finds</strong> for plain-language open-source repository search, alongside Rushes for film discovery, observability, and local cloud deployment with people in control.</p>
+        <p className="hero-description">TheOrbit builds open-source software — led by <strong className="hero-lead-product">Orbit Finds</strong> and <strong className="hero-lead-product">Rushes</strong> today, with <strong className="hero-lead-product">OrbitDeck</strong> upcoming (PaaS, Firewall &amp; Bot Protection, CDN) — plus custom builds tailored to what you need.</p>
         <div className="hero-actions"><a className="button-light" href="#products">Explore products ↓</a><a className="button-outline" href="#what-is-orbit" onClick={goToWhatIsOrbit}>What is TheOrbit?</a></div>
         <div className="hero-live-links">
           <a className="live-link live-link-flagship" href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Main project live: orbitfinds.theorbit.in <span aria-hidden="true">↗</span></a>
@@ -124,18 +126,17 @@ export default function HomeJourney() {
           <p>Different tools. One direction: software you can run, understand, and keep under human control.</p>
         </motion.div>
         <svg className="journey-map-paths" viewBox="0 0 1000 600" aria-hidden="true">
-          <motion.path d="M94 470V505H127V525 M301 260V290H253V330 M584 470V505H632V525 M779 260V290H827V330 M920 470V505H887V525" style={reduced ? { pathLength: 1 } : { pathLength: mapLength }} />
-          <motion.g className="journey-map-endpoints" style={reduced ? undefined : { opacity: detailOpacity }}><rect x="122" y="520" width="10" height="10"/><rect x="248" y="325" width="10" height="10"/><rect x="627" y="520" width="10" height="10"/><rect x="822" y="325" width="10" height="10"/><rect x="882" y="520" width="10" height="10"/></motion.g>
+          <motion.path d="M94 470V505H127V525 M301 260V290H253V330 M584 470V505H632V525 M779 260V290H827V330" style={reduced ? { pathLength: 1 } : { pathLength: mapLength }} />
+          <motion.g className="journey-map-endpoints" style={reduced ? undefined : { opacity: detailOpacity }}><rect x="122" y="520" width="10" height="10"/><rect x="248" y="325" width="10" height="10"/><rect x="627" y="520" width="10" height="10"/><rect x="822" y="325" width="10" height="10"/></motion.g>
         </svg>
         <motion.div className="journey-nodes" style={reduced ? undefined : { opacity: detailOpacity }}>
           <div className="journey-node node-rushes"><a href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Rushes <span aria-hidden="true">↗</span></span><small>LIVE · RUSHES.THEORBIT.IN</small><span className="journey-node-detail">Movies, trailers &amp; watchlists</span></a></div>
-          <div className="journey-node node-observability"><a href="#products/observability" onClick={(event) => goToProduct(event, "observability")}><i/><span>Observability</span><small>IN DEVELOPMENT</small><span className="journey-node-detail">App errors &amp; host insight</span></a></div>
-          <div className="journey-node node-finds node-finds-flagship"><a href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Orbit Finds <span aria-hidden="true">↗</span></span><small>MAIN LIVE · ORBITFINDS.THEORBIT.IN</small><span className="journey-node-detail">Intent-based open-source search</span></a></div>
-          <div className="journey-node node-cloud"><a href="#products/cloud" onClick={(event) => goToProduct(event, "cloud")}><i/><span>Cloud</span><small>IN DEVELOPMENT</small><span className="journey-node-detail">Turn any device into your cloud</span></a></div>
-          <div className="journey-next"><a href="mailto:admin@theorbit.in?subject=New%20idea%20for%20TheOrbit"><i/><span>Next <span aria-hidden="true">↗</span></span><small>SHARE NEW IDEAS</small><span className="journey-node-detail">admin@theorbit.in</span></a></div>
+          <div className="journey-node node-observability node-finds-flagship"><a href="https://orbitfinds.theorbit.in" target="_blank" rel="noopener noreferrer"><i/><span>Orbit Finds <span aria-hidden="true">↗</span></span><small>MAIN LIVE · ORBITFINDS.THEORBIT.IN</small><span className="journey-node-detail">Intent-based open-source search</span></a></div>
+          <div className="journey-node node-finds"><a href="#products/cloud" onClick={(event) => goToProduct(event, "cloud")}><i/><span>OrbitDeck</span><small>UPCOMING · ORBITDECK</small><span className="journey-node-detail">Turn any device into your cloud</span></a></div>
+          <div className="journey-node node-cloud"><a href="#services"><i/><span>Custom Builds</span><small>WE BUILD WHAT YOU NEED</small><span className="journey-node-detail">Tailored apps, APIs &amp; setups</span></a></div>
         </motion.div>
         <motion.div className="journey-principles" style={reduced ? undefined : { opacity: detailOpacity }}><span>RUN WHERE YOU CHOOSE</span><i/><span>STAY INSPECTABLE</span><i/><span>KEEP PEOPLE IN CONTROL</span></motion.div>
-        <motion.p className="journey-caption" style={{ opacity: reduced ? 1 : detailOpacity }}>A roadmap of today&apos;s products and the principles they share. Future work remains open.</motion.p>
+        <motion.p className="journey-caption" style={{ opacity: reduced ? 1 : detailOpacity }}>A roadmap of today&apos;s products, upcoming OrbitDeck, and tailored Services.</motion.p>
       </motion.div>
 
       <motion.svg className="journey-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" style={{ opacity: reduced ? 0 : routeOpacity }} aria-hidden="true">

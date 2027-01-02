@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Wordmark from "@/components/Wordmark";
 import Glyph from "@/components/Glyph";
@@ -277,8 +278,31 @@ function ProductVisual({ slug }: { slug: string }) {
       </Plate>
     );
   }
-  if (slug === "observability") return <Plate className="product-plate"><div className="inspect-stack"><span>ORBIT SDK + SOCKET.IO</span><b>↓</b><span>JAVA CORE + TELEMETRY</span><b>↓</b><span>GUARDIAN PROXY</span><b>↓</b><span>UNIFIED WEB UI</span></div></Plate>;
-  return <Plate className="product-plate"><div className="cloud-visual"><div className={`server-rack ${deployed ? "deployed" : ""}`}><i/><i/><i/></div><div className="tunnel-line"><span>GitHub / .zip</span><b>→</b><span>container</span><b>→</b><span>CF Tunnel</span></div><small>{deployed ? "DNS_OK → TUNNEL_CONNECTED → LIVE" : "CONTROL PLANE · SAMPLE PROBE"}</small><button className="sample-button deploy-button" onClick={() => setDeployed(!deployed)}>{deployed ? "Reset probe" : "Simulate domain attach"}</button></div></Plate>;
+  if (slug === "observability") {
+    return (
+      <Plate className="product-plate">
+        <div className="inspect-stack">
+          <span>CRASH + FIREWALL SIGNALS</span>
+          <b>↓</b>
+          <span>ORBIT GUARDIAN (0.5B AI)</span>
+          <b>↓</b>
+          <span>PLAN-FIRST REVIEW</span>
+          <b>↓</b>
+          <span>VERIFIED ACTION &amp; ROLLBACK</span>
+        </div>
+      </Plate>
+    );
+  }
+  return (
+    <Plate className="product-plate">
+      <div className="cloud-visual">
+        <div className={`server-rack ${deployed ? "deployed" : ""}`}><i/><i/><i/></div>
+        <div className="tunnel-line"><span>Git / Docker</span><b>→</b><span>Edge WAF + CDN</span><b>→</b><span>Live HTTPS</span></div>
+        <small>{deployed ? "BOT_SHIELD_ON → CDN_ACTIVE → LIVE" : "CONTROL PLANE · SAMPLE PROBE"}</small>
+        <button className="sample-button deploy-button" onClick={() => setDeployed(!deployed)}>{deployed ? "Reset probe" : "Simulate edge deploy"}</button>
+      </div>
+    </Plate>
+  );
 }
 
 function ProductDeck() {
@@ -293,8 +317,7 @@ function ProductDeck() {
   const selected = products.find((p) => p.slug === expanded);
   const PRODUCT_META_LINE: Record<string, string> = {
     "orbit-finds": "PURE TS HYBRID SEARCH · 98.5% HIT@5 · AGPL-3.0",
-    observability: "NEXT.JS + JAVA CORE · SOCKET.IO · GUARDIAN PROXY",
-    cloud: "CONTROL PLANE · GITHUB / .ZIP · CF TUNNEL",
+    cloud: "UPCOMING PAAS · FIREWALL & BOT PROTECTION · CDN · 0.5B AI",
   };
   return <>
     <div className="product-deck">{products.map((product, index) => {
@@ -314,7 +337,7 @@ function ProductDeck() {
               <div className="product-card-actions flagship-actions">
                 {product.url && (
                   <a className="button-light flagship-primary-cta" href={product.url} target="_blank" rel="noopener noreferrer">
-                    Open orbitfinds.theorbit.in <Glyph name="arrow-up-right" className="h-4 w-4" />
+                    Open {product.url.replace("https://", "")} <Glyph name="arrow-up-right" className="h-4 w-4" />
                   </a>
                 )}
                 <button className="text-action" onClick={() => open(product.slug)}>Explore details<Glyph name="arrow-right" className="h-4 w-4" /></button>
@@ -444,7 +467,7 @@ function WhereItRuns() {
   const homeOpacity = useTransform(scrollYProgress, [0.28, 0.46], [0, 1]);
   const homeY = useTransform(scrollYProgress, [0.28, 0.46], [22, 0]);
   return <section ref={sectionRef} className="content-section map-section" aria-labelledby="where-it-runs-title">
-    <div className="section-heading"><p className="eyebrow">YOUR ENVIRONMENTS</p><h2 id="where-it-runs-title">Where it runs</h2><p>Orbit Cloud is built to scale from personal laptops and phones (Windows, macOS, Linux, Android, iOS) to bare-metal servers, VPS, and homelab racks.</p></div>
+    <div className="section-heading"><p className="eyebrow">YOUR ENVIRONMENTS</p><h2 id="where-it-runs-title">Where it runs</h2><p>OrbitDeck runs smoothly from personal laptops and phones (Windows, macOS, Linux, Android, iOS) to bare-metal servers, VPS, and home labs.</p></div>
     <div className="world-plate globe-stage">
       <canvas ref={canvasRef} className="globe-canvas" role="img" aria-label="Interactive three-dimensional dotted globe. Drag with a mouse or touch to spin and tilt the Earth." onPointerDown={handleGlobePointerDown} onPointerMove={handleGlobePointerMove} onPointerUp={handleGlobePointerUp} onPointerCancel={handleGlobePointerUp} />
       <motion.div className="globe-environments" aria-label="Example operating environments" style={{ rotate: reduced ? 0 : environmentRotation }}>
@@ -456,11 +479,65 @@ function WhereItRuns() {
   </section>;
 }
 
+function ServicesSection() {
+  return (
+    <section className="content-section services-section" id="services" aria-labelledby="services-title">
+      <div className="section-heading">
+        <p className="eyebrow">CUSTOM BUILDS &amp; SERVICES</p>
+        <h2 id="services-title">We build what you need</h2>
+        <p>Beyond our open-source platforms, we partner with founders and teams to design, build, and launch dependable software tailored to your exact workflow.</p>
+      </div>
+
+      <div className="services-grid">
+        <article className="service-card">
+          <span className="service-index">01</span>
+          <h3>Custom Web &amp; SaaS Apps</h3>
+          <p>Clean dashboards, customer portals, internal tools, and full web products built around how your business actually works.</p>
+          <span className="service-tags">NEXT.JS · REACT · AUTH · DATA STORAGE</span>
+        </article>
+
+        <article className="service-card">
+          <span className="service-index">02</span>
+          <h3>APIs, Backends &amp; Workflows</h3>
+          <p>Reliable backend services, third-party integrations, real-time jobs, and lightweight automation built for day-one stability.</p>
+          <span className="service-tags">NODE.JS · DATABASES · QUEUES · INTEGRATIONS</span>
+        </article>
+
+        <article className="service-card">
+          <span className="service-index">03</span>
+          <h3>Self-Hosted Cloud &amp; Security Setups</h3>
+          <p>Private server setups, reverse proxies, edge caching CDN, firewall rules, and bot protection that you fully control.</p>
+          <span className="service-tags">ORBITDECK · FIREWALL · BOT PROTECTION · CDN</span>
+        </article>
+      </div>
+
+      <div className="services-estimate-bar">
+        <div className="services-estimate-copy">
+          <strong>Clear milestones matched to your project scope</strong>
+          <p>Every custom build is scoped around your real requirements, timeline, and budget — with transparent milestone estimates agreed upfront before work starts.</p>
+        </div>
+        <div className="services-estimate-actions">
+          <a
+            className="button-light"
+            href="mailto:admin@theorbit.in?subject=Project%20Estimate%20Inquiry"
+          >
+            Request an Estimate <Glyph name="arrow-right" className="h-4 w-4" />
+          </a>
+          <Link className="text-action" href="/support">
+            Support &amp; direct inquiry <Glyph name="arrow-up-right" className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomeExperience() {
   return <>
     <Intro />
     <HomeJourney />
-    <section className="content-section paper-section products-section" id="products"><div className="section-heading"><p className="eyebrow">FOUR PRODUCTS · LED BY ORBIT FINDS</p><h2>Our products</h2><p>Orbit Finds is our main live release today, alongside Rushes and in-development infrastructure tools.</p></div><ProductDeck/></section>
+    <section className="content-section paper-section products-section" id="products"><div className="section-heading"><p className="eyebrow">THREE PRODUCTS · LED BY ORBIT FINDS</p><h2>Our products</h2><p>Orbit Finds and Rushes are live today, with OrbitDeck upcoming as our open-source PaaS, edge security, and lightweight AI control plane.</p></div><ProductDeck/></section>
+    <ServicesSection />
     <WhereItRuns />
     <section className="cta-band"><p>Build with context.<br/><span>Keep control.</span></p><a href="mailto:admin@theorbit.in" className="button-dark">Talk to TheOrbit <Glyph name="arrow-right" className="h-4 w-4"/></a></section>
   </>;
